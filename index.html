@@ -15,8 +15,8 @@
   </script>
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
   <!-- OGP -->
-  <meta property="og:title" content="四万十町議会ナビ | 2026年4月 開票結果">
-  <meta property="og:description" content="開票結果確定（4/12）。町長選は山脇みつあき氏が5,206票で当選。議員補選は横田まりこ・小野ゆうすけ両氏が当選。投票率65.25%。">
+  <meta property="og:title" content="四万十町議会ナビ｜四万十町の議会をもっと身近に">
+  <meta property="og:description" content="四万十町議会の議員紹介、議会レポート（12月定例会の議案・ネット配信の検討経緯）、傍聴ガイド、2027年1月町議選の日程をまとめた非公式案内サイトです。">
   <meta property="og:image" content="https://tetiteti36-wq.github.io/shimantochou-gikai/images/hero_election.jpg">
   <meta property="og:url" content="https://tetiteti36-wq.github.io/shimantochou-gikai/">
   <meta property="og:type" content="website">
@@ -456,6 +456,11 @@
       border-left: 4px solid var(--accent);
     }
 
+    .alert-topic {
+      background: #fff;
+      border-left: 4px solid var(--river);
+    }
+
     .alert-tag {
       font-size: 0.65rem;
       padding: 4px 10px;
@@ -472,6 +477,11 @@
 
     .tag-session {
       background: var(--accent);
+      color: #fff;
+    }
+
+    .tag-topic {
+      background: var(--river);
       color: #fff;
     }
 
@@ -2532,6 +2542,18 @@
       color: var(--river);
     }
   </style>
+<style>
+    .brief,.past {max-width:760px;margin:0 auto 3rem;line-height:1.9;color:#213f36;overflow-wrap:anywhere}
+    .brief h2,.brief h3 {line-height:1.5;margin:.55em 0;font-size:clamp(1.24rem,3vw,1.7rem)}
+    .brief h3 {font-size:1.16rem}
+    .brief article {background:white;border:1px solid #dfdfd4;border-left:5px solid #29735b;border-radius:14px;margin:1.2rem 0;padding:clamp(16px,4vw,30px)}
+    .brief small,.brief a,.brief summary,.past>summary {color:#165d50;font-weight:700}
+    .brief p {margin:.75rem 0}
+    .brief a {text-decoration:underline;text-underline-offset:4px}
+    .brief details,.past>summary {background:#edf4ec;padding:12px 16px;border-radius:10px;margin:1rem 0}
+    .brief summary,.past>summary {cursor:pointer}
+    .past {max-width:100%;color:inherit;line-height:inherit}
+  </style>
 </head>
 
 <body>
@@ -2544,7 +2566,7 @@
       <li><a onclick="showPage('report')" id="nav-report">議会レポート</a></li>
       <li><a onclick="showPage('chosei')" id="nav-chosei">傍聴ガイド</a></li>
       <li><a onclick="showPage('guide')" id="nav-guide">公式サイトの読み方</a></li>
-      <li><a onclick="showPage('election')" id="nav-election">🗳️ 選挙結果</a></li>
+      <li><a onclick="showPage('election')" id="nav-election">🗳️ 選挙情報</a></li>
     </ul>
     <div class="hamburger" onclick="toggleMenu()">
       <span></span><span></span><span></span>
@@ -2556,7 +2578,7 @@
     <a onclick="showPage('report');toggleMenu()">📋 議会レポート</a>
     <a onclick="showPage('chosei');toggleMenu()">🏛️ 傍聴ガイド</a>
     <a onclick="showPage('guide');toggleMenu()">🗺️ 公式サイトの読み方</a>
-    <a onclick="showPage('election');toggleMenu()" style="color:#f4a8a0;">🗳️ 選挙情報（2026年4月）</a>
+    <a onclick="showPage('election');toggleMenu()" style="color:#f4a8a0;">🗳️ 選挙情報（2027年1月）</a>
   </div>
 
   <!-- ========== TOP ========== -->
@@ -2568,7 +2590,7 @@
       <div
         style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:80px 48px 140px;position:relative;z-index:5;max-width:800px;">
         <div class="hero-label">有志団体による情報ナビゲーション</div>
-        <h1 class="hero-title"><span class="rw">四万十</span>の<br>議会を<br>もっと<br>身近に。</h1>
+        <h1 class="hero-title"><span class="rw">四万十町</span>の<br>議会を<br>もっと<br>身近に。</h1>
         <p class="hero-subtitle">「議会って難しそう」と感じている方へ。<br>わかりやすく、一緒に読み解いていきます。</p>
         <div class="hero-cta">
           <button class="btn-primary" onclick="showPage('report')">議会レポートを読む</button>
@@ -2584,25 +2606,33 @@
 
     <!-- ALERTS -->
     <div class="alert-banner alert-election" style="margin-top:0;">
-      <span class="alert-tag tag-vote">🗳️ 選挙結果</span>
+      <span class="alert-tag tag-vote">町議選</span>
       <div>
-        <div class="alert-title" style="color:#7b1c1c;">4月12日 選挙結果 ― 町長：山脇みつあき氏当選・議員補欠：横田まりこ氏・小野ゆうすけ氏当選</div>
-        <div class="alert-sub" style="color:var(--vote);">町長選・議員補欠選（開票率100%）</div>
+        <div class="alert-title">2027年1月24日（日）四万十町議会議員選挙</div>
+        <div class="alert-sub">告示は1月19日（火）</div>
       </div>
-      <a class="alert-link link-vote" onclick="showPage('election')">結果を見る →</a>
+      <a href="#election" class="alert-link link-vote">選挙情報を見る →</a>
     </div>
     <div class="alert-banner alert-session" style="margin-top:8px;">
-      <span class="alert-tag tag-session">📅 次の議会</span>
+      <span class="alert-tag tag-session">定例会</span>
       <div>
-        <div class="alert-title" style="color:var(--text);">次回日程は未定です</div>
-        <div class="alert-sub" style="color:var(--text-light);">決まり次第お知らせします　予約不要・どなたでも傍聴できます</div>
+        <div class="alert-title">2026年12月定例会 ｜ 12月9日〜17日（予定）</div>
+        <div class="alert-sub">一般質問は15日・16日、審議と採決は17日の予定です。</div>
       </div>
-      <a class="alert-link link-session" onclick="showPage('chosei')">傍聴方法を確認 →</a>
+      <a class="alert-link link-session" href="https://www.town.shimanto.lg.jp/life/detail.php?hdnKey=12643">町の日程表へ →</a>
+    </div>
+    <div class="alert-banner alert-topic" style="margin-top:8px;">
+      <span class="alert-tag tag-topic">注目の話題</span>
+      <div>
+        <div class="alert-title">議会のネット配信、これまでどこまで話し合われた？</div>
+        <div class="alert-sub">2024年の陳情から2026年特別委員会の最終報告まで、町の会議録から経緯をまとめました。</div>
+      </div>
+      <a href="#report" class="alert-link link-session">経緯を読む →</a>
     </div>
 
     <div style="max-width:940px;margin:48px auto 0;padding:0 32px;">
       <div class="news-box fade-in">
-        <div class="news-header"><span>📰</span> 公式サイト新着情報 <span style="font-size:0.65rem;font-weight:400;color:var(--text-light);margin-left:8px;">情報源: 公式サイト・選管・選挙ドットコム</span></div>
+        <div class="news-header">町議会からのお知らせ　<a href="https://www.town.shimanto.lg.jp/gikai/">公式サイトで最新情報を見る →</a></div>
         <div class="news-list" id="gikai-news-list">
           <!-- JS generated -->
           <div style="padding:14px 22px;font-size:0.8rem;color:var(--text-light);">読み込み中...</div>
@@ -2618,7 +2648,7 @@
         <div class="feature-card" onclick="showPage('report')">
           <div class="feature-icon">📋</div>
           <div class="feature-title">議会レポート</div>
-          <p class="feature-desc">難しい議事録をやさしく要約。「今回何が決まった？」が3分でわかります。</p>
+          <p class="feature-desc">議会のネット配信をめぐる経緯と、12月定例会の議案を原文からたどれます。</p>
         </div>
         <div class="feature-card" onclick="showPage('members')">
           <div class="feature-icon">👥</div>
@@ -2638,13 +2668,13 @@
         <div class="feature-card" onclick="showPage('election')">
           <div class="feature-icon">🗳️</div>
           <div class="feature-title">選挙情報</div>
-          <p class="feature-desc">4月の町長選・補欠選挙の日程や投票方法をわかりやすく解説。</p>
+          <p class="feature-desc">2027年1月の町議選の日程と、2026年4月の町長選・補欠選挙の結果。</p>
         </div>
       </div>
 
       <!-- MEMBERS PREVIEW -->
       <div style="font-family:'Shippori Mincho',serif;font-size:1.4rem;font-weight:600;margin-bottom:6px;">議員一覧</div>
-      <div style="font-size:0.8rem;color:var(--text-light);margin-bottom:20px;">四万十町議会には現在14名の議員がいます</div>
+      <p>このサイトに掲載している議員は<span data-count="total"></span>名です。</p>
       <div class="members-preview">
         <div class="mp-card" onclick="showPage('members')">
           <div class="mp-avatar av-green">緒</div>
@@ -2652,8 +2682,8 @@
           <div class="mp-role">議長</div>
         </div>
         <div class="mp-card" onclick="showPage('members')">
-          <div class="mp-avatar av-teal">下</div>
-          <div class="mp-name">下元 真之</div>
+          <div class="mp-avatar av-slate">林</div>
+          <div class="mp-name">林 健三</div>
           <div class="mp-role">副議長</div>
         </div>
         <div class="mp-card" onclick="showPage('members')">
@@ -2667,14 +2697,14 @@
           <div class="mp-role">議員</div>
         </div>
         <div class="mp-card" onclick="showPage('members')">
-          <div class="mp-avatar av-slate">林 健三</div>
-          <div class="mp-name">林 健三</div>
+          <div class="mp-avatar av-red">村</div>
+          <div class="mp-name">村井 眞菜</div>
           <div class="mp-role">議員</div>
         </div>
       </div>
       <div style="text-align:center;margin-top:16px;"><a
           style="color:var(--river);font-size:0.8rem;cursor:pointer;border-bottom:1px solid var(--river-pale);padding-bottom:2px;"
-          onclick="showPage('members')">全議員を見る →</a></div>
+          onclick="showPage('members')">掲載議員を見る →</a></div>
 
     </div>
 
@@ -2696,7 +2726,7 @@
     <div class="page-hero hero-green p-members">
       <div class="breadcrumb"><a onclick="showPage('top')">HOME</a> › 議員紹介</div>
       <h1>議員紹介</h1>
-      <p>四万十町議会の議員14名を紹介します。<br>顔と名前を知ることが、議会を身近にする第一歩です。</p>
+      <p>掲載議員<span data-count="total"></span>名のプロフィールを紹介します。</p>
     </div>
     <svg class="wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 60" preserveAspectRatio="none"
       style="height:60px;background:#1b4332;">
@@ -2705,28 +2735,23 @@
     </svg>
     <div class="stats-bar">
       <div class="stat-item">
-        <div class="stat-num">14</div>
-        <div class="stat-label">総議員数</div>
+        <div class="stat-num" data-count="total"></div>
+        <div class="stat-label">掲載議員数</div>
       </div>
       <div class="stat-div"></div>
       <div class="stat-item">
-        <div class="stat-num">13</div>
+        <div class="stat-num" data-count="無所属"></div>
         <div class="stat-label">無所属</div>
       </div>
       <div class="stat-div"></div>
       <div class="stat-item">
-        <div class="stat-num">1</div>
+        <div class="stat-num" data-count="日本共産党"></div>
         <div class="stat-label">日本共産党</div>
       </div>
       <div class="stat-div"></div>
       <div class="stat-item">
-        <div class="stat-num">1</div>
+        <div class="stat-num" data-count="female"></div>
         <div class="stat-label">女性議員</div>
-      </div>
-      <div class="stat-div"></div>
-      <div class="stat-item">
-        <div class="stat-num">67</div>
-        <div class="stat-label">平均年齢（歳）</div>
       </div>
     </div>
     <div class="filter-bar">
@@ -2741,7 +2766,7 @@
       <div class="supp-note">📝 名前・読み仮名・生年月日・当選回数・党派は<a href="https://www.town.shimanto.lg.jp/giin/" target="_blank"
           style="color:#c05621;">公式サイト</a>の情報をもとにしています。年齢は2025年時点。「得意分野」は今後、議員の皆さんにご協力いただき追加予定です。</div>
       <div class="members-grid" id="membersGrid">
-        <!-- 14名のカードを動的生成 -->
+        <!-- 掲載データから生成 -->
       </div>
     </main>
     <footer>
@@ -2758,7 +2783,7 @@
     <div class="page-hero hero-green p-report">
       <div class="breadcrumb"><a onclick="showPage('top')">HOME</a> › 議会レポート</div>
       <h1>議会レポート</h1>
-      <p>難しい議事録を、住民目線でわかりやすく要約。<br>「今回の議会で何が決まったか」を3分で読めます。</p>
+      <p>議会のネット配信と、暮らしに関わる12月の議案を追います。</p>
     </div>
     <svg class="wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 60" preserveAspectRatio="none"
       style="height:60px;background:#1b4332;">
@@ -2766,68 +2791,58 @@
         d="M0,40L80,32C160,24,320,8,480,10C640,12,800,32,960,36C1120,40,1280,28,1360,22L1440,16L1440,60L0,60Z" />
     </svg>
     <main>
-      <div class="what-is-box">
-        <h3>📖 このコーナーについて</h3>
-        <p>四万十町議会の定例会は年4回（3月・6月・9月・12月）開かれます。毎回100ページ以上になる議事録を、「決まったこと」に絞って要約しています。原文は<a
-            href="https://www.town.shimanto.lg.jp/gijiroku/" target="_blank"
-            style="color:var(--river);">公式の議事録ページ</a>でご確認いただけます。</p>
-      </div>
-      <div class="latest-banner">
-        <div class="latest-label">▶ 最新レポート</div>
-        <div class="latest-title">令和6年 12月定例会レポート</div>
-        <div class="summary-list">
-          <div class="summary-item">
-            <div class="summary-num">1</div>令和7年度一般会計予算案が審議され、総額〇〇億円の予算が可決されました。
-          </div>
-          <div class="summary-item">
-            <div class="summary-num">2</div>子育て支援拡充に関する条例改正が提案され、賛成多数で可決されました。
-          </div>
-          <div class="summary-item">
-            <div class="summary-num">3</div>道路整備計画について複数の議員から質問が出され、執行部が回答しました。
-          </div>
-          <div class="summary-item">
-            <div class="summary-num">4</div>住民からの請願1件が委員会に付託されました。
-          </div>
-        </div>
-        <div class="meta-row"><span class="meta-date">2025年1月更新</span><a
-            href="https://www.town.shimanto.lg.jp/gijiroku/" target="_blank" class="pdf-btn">📄 公式議事録（PDF）</a></div>
-      </div>
-      <div class="section-title">バックナンバー</div>
-      <div class="report-list">
-        <div class="report-card">
-          <div class="report-season sa"><span class="season-emoji">🍂</span><span class="season-label">9月</span></div>
-          <div>
-            <div class="report-title">令和6年 9月定例会レポート</div>
-            <div class="report-desc">2024年10月更新 ／ 決算審査・補正予算など</div>
-          </div><span style="margin-left:auto;color:var(--text-light);">›</span>
-        </div>
-        <div class="report-card">
-          <div class="report-season su"><span class="season-emoji">🌿</span><span class="season-label">6月</span></div>
-          <div>
-            <div class="report-title">令和6年 6月定例会レポート</div>
-            <div class="report-desc">2024年7月更新 ／ 補正予算・条例改正など</div>
-          </div><span style="margin-left:auto;color:var(--text-light);">›</span>
-        </div>
-        <div class="report-card">
-          <div class="report-season ss"><span class="season-emoji">🌸</span><span class="season-label">3月</span></div>
-          <div>
-            <div class="report-title">令和6年 3月定例会レポート</div>
-            <div class="report-desc">2024年4月更新 ／ 令和6年度当初予算など</div>
-          </div><span style="margin-left:auto;color:var(--text-light);">›</span>
-        </div>
-        <div class="report-card">
-          <div class="report-season sw"><span class="season-emoji">❄️</span><span class="season-label">12月</span></div>
-          <div>
-            <div class="report-title">令和5年 12月定例会レポート</div>
-            <div class="report-desc">2024年1月更新 ／ 補正予算・人事案件など</div>
-          </div><span style="margin-left:auto;color:var(--text-light);">›</span>
-        </div>
-      </div>
+      <section class="brief">
+        <small>議会の公開　／　会議録から</small>
+        <h2>議会をYouTubeで見られるようにする話は、どうなった？</h2>
+        <p>2024年に配信を求めた陳情は不採択でした。その後も議会で話し合われ、2026年の特別委員会の最終報告では、引き続き検討が必要とされました。</p>
+        <article>
+          <small>2024年3月　陳情第5－14号</small>
+          <h3>委員会も含めた配信を求める陳情</h3>
+          <p>対象は定例会、すべての委員会、全員協議会です。議会運営委員会では全会一致で不採択。本会議では採択に賛成した人が少数で、不採択になりました。</p>
+          <p>委員会では、本会議なら録画配信ができるのでは、という意見も出ました。本会議の配信を早く実現できるよう、方法を議会改革調査特別委員会で検討してほしいとの附帯意見がありました。</p>
+          <a href="https://www.town.shimanto.lg.jp/gijiroku/giji_dtl.php?hdnID=5022&amp;hdnKatugi=130">町の会議録を読む（日程第12・審査報告と採決）</a>
+        </article>
+        <article>
+          <small>2026年　第1回定例会</small>
+          <h3>議会改革調査特別委員会が挙げた課題</h3>
+          <p>今のケーブルテレビ放送とどう役割を分けるか、費用をどうするか、配信を担う人をどう確保するか。最終報告はこの3点を挙げています。</p>
+          <a href="https://www.town.shimanto.lg.jp/gijiroku/giji_dtl.php?hdnID=5222&amp;hdnKatugi=130">町の会議録を読む（最終報告「議会の見える化」）</a>
+        </article>
+        <p>ここで紹介した記録からは、その後の実施状況や、議員一人ひとりの現在の賛否は分かりません。</p>
+        <a href="#election">町議選の日程と立候補予定者への質問案を見る →</a>
+      </section>
+      <section class="brief">
+        <small>2026年12月定例会　／　議案から3件</small>
+        <h2>暮らしにどう関わる？</h2>
+        <p>12月16日時点の議案説明資料をAIで要約しました。<a href="https://www.town.shimanto.lg.jp/life/detail.php?hdnKey=12643">町の日程表</a>では採決は17日の予定です。以下は提案段階の内容です。</p>
+        <article>
+          <small>議案第91号　／　下津井・橋</small>
+          <h3>宗海橋の修繕費を増やす案</h3>
+          <p>橋の古い塗装を落とす工法を変えるため、工事の契約額を1,699万5千円増やす案です。</p>
+          <details><summary>もう少し詳しく</summary><p>現地で再検討した結果、薬剤で塗装を落とすのが難しいと分かり、循環式ブラスト工法への変更を提案しています。契約額は9,894万5千円から1億1,594万円になります。</p></details>
+          <a href="https://www.town.shimanto.lg.jp/data/fd_05file/downfile68052.pdf#page=16">町の議案説明資料（PDF・資料13ページ）</a>
+        </article>
+        <article>
+          <small>議案第92号　／　若井川・道路</small>
+          <h3>新田下ヤシキ線を町道にする案</h3>
+          <p>若井川地区から要望のあった長さ570メートルの生活道路を、町道に認定して町が維持管理する案です。</p>
+          <details><summary>もう少し詳しく</summary><p>国道56号へ通じ、沿線の人が災害時に避難したり、別の町道を迂回したりする際にも使う道です。資料には位置図があります。</p></details>
+          <a href="https://www.town.shimanto.lg.jp/data/fd_05file/downfile68052.pdf#page=18">町の議案説明資料（PDF・資料15ページ）</a>
+        </article>
+        <article>
+          <small>議案第99号　／　福祉・施設運営</small>
+          <h3>「梼原みどりの家」の運営はどう変わる？</h3>
+          <p>施設を設置した高幡障害者支援施設組合を2027年3月末に解散するため、関係する5市町で協議する案です。</p>
+          <details><summary>もう少し詳しく</summary><p>現在の指定管理者が独立採算で運営を続けたいとしています。今回の議決の対象は組合の解散に向けた協議です。施設の閉鎖を決める議案ではありません。</p></details>
+          <a href="https://www.town.shimanto.lg.jp/data/fd_05file/downfile68052.pdf#page=77">町の議案説明資料（PDF・資料74ページ）</a>
+        </article>
+        <a href="https://www.town.shimanto.lg.jp/gijiroku/giji_kaisai.php?hdnID=68">12月定例会の資料一覧へ →</a>
+      </section>
     </main>
     <footer>
       <div>
         <div class="footer-logo">四万十町議会ナビ</div>
-        <p class="footer-desc">要約は有志が作成したものです。正確な内容は公式議事録をご確認ください。</p>
+        <p class="footer-desc">非公式の要約です。正確な表現は各項目の町の資料でご確認ください。</p>
       </div>
     </footer>
   </div>
@@ -3072,10 +3087,10 @@
       <div class="supp-grid" style="margin-bottom:40px;">
         <div class="supp-card">
           <div class="supp-head orange"><span class="supp-icon">📰</span>
-            <div class="supp-title">議事録の「3行要約」</div>
+            <div class="supp-title">議会レポート</div>
           </div>
           <div class="supp-body">
-            <p>公式の議事録はPDFで100ページ以上になることも。このサイトでは「今回決まった5つのこと」形式で要約しています。</p><a class="supp-link"
+            <p>議会のネット配信の経緯と12月の議案を、町の資料と一緒に読めます。</p><a class="supp-link"
               onclick="showPage('report')">最新レポートを読む</a>
           </div>
         </div>
@@ -3099,10 +3114,10 @@
         </div>
         <div class="supp-card">
           <div class="supp-head blue"><span class="supp-icon">💬</span>
-            <div class="supp-title">住民の声を届けるフォーム</div>
+            <div class="supp-title">議会のネット配信</div>
           </div>
           <div class="supp-body">
-            <p>「請願を出す」のはハードルが高い。まずこのフォームで気軽に意見を送ってください。</p><a class="supp-link" onclick="showPage('form')">フォームを開く</a>
+            <p>配信を求めた陳情とその後の検討をたどります。</p><a class="supp-link" href="#report">会議録から経緯を読む</a>
           </div>
         </div>
       </div>
@@ -3124,7 +3139,7 @@
 
       <div class="section-title" style="margin-top:56px;">📊 公式サイトだけじゃない— 選挙情報の調べ方</div>
       <div style="background:#fff8e8;border:1px solid #fcd9b5;border-radius:4px;padding:16px 20px;margin-bottom:28px;font-size:0.78rem;color:#92400e;line-height:1.8;">
-        ⚠️ 四万十町の公式サイトには、<strong>選挙の候補者情報がほとんど掃載されません</strong>。「誰が立候補しているの？」という最も基本的な情報でさえ、見つけにくい状態です。このサイトでは、選挙管理委員会と選挙ドットコムの両方から情報を取得しています。
+        選挙の日程や投票所は、四万十町選挙管理委員会の案内をご確認ください。
       </div>
       <div class="supp-grid" style="margin-bottom:32px;">
         <div class="supp-card">
@@ -3172,8 +3187,8 @@
       <div class="page-hero hero-red">
         <div class="hero-text-box">
           <div class="breadcrumb"><a onclick="showPage('top')">HOME</a> › 選挙情報</div>
-          <h1>2026年4月<br>四万十町の選挙</h1>
-          <p>4月12日の投票・開票が終了しました。<br>新町長・新議員が決まりました。最新の開票結果をご確認ください。</p>
+          <h1>2027年1月<br>四万十町議会議員選挙</h1>
+          <p>告示　1月19日（火）<br>投票　1月24日（日）</p>
         </div>
       </div>
       <svg class="wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 60" preserveAspectRatio="none"
@@ -3183,6 +3198,17 @@
       </svg>
     </div>
     <main>
+      <section class="brief">
+        <a href="https://www.town.shimanto.lg.jp/life/detail.php?hdnKey=12631">四万十町選挙管理委員会で投票所と時間を確認する →</a>
+        <article>
+          <small>立候補予定者への共通質問案　／　回答の掲載なし</small>
+          <h2>四万十町議会の本会議をYouTubeで録画配信することに、賛成ですか、反対ですか？</h2>
+          <p>条件がある場合や判断を保留する場合も、理由とあわせてお聞かせください。生中継や委員会の配信についてのご意見も、自由にお書き添えください。</p>
+          <details><summary>回答の掲載方法（案）</summary><p>全員に同じ質問と回答期間を設け、掲載に同意した方の回答を原文で紹介します。条件付きの回答や保留を区別し、回答がないことを反対とは扱いません。</p></details>
+          <a href="#report">配信をめぐる議会での話し合いを読む →</a>
+        </article>
+      </section>
+      <details class="past"><summary>過去の選挙 ｜ 2026年4月の町長選・議員補欠選挙の結果と候補者情報</summary>
       <div class="result-banner">
         <div class="result-banner-label">▶ 2026年4月12日（日）開票確定</div>
         <div class="result-banner-grid">
@@ -3204,7 +3230,7 @@
         </div>
       </div>
       <button onclick="document.getElementById('election-results').scrollIntoView({behavior:'smooth'})" style="display:block;width:100%;background:#2d7a4f;color:#fff;text-align:center;padding:14px;border-radius:6px;font-size:0.95rem;font-weight:700;margin-bottom:24px;border:none;cursor:pointer;letter-spacing:0.05em;">📊 詳細な開票結果を見る ↓</button>
-      <div class="section-title">今回行われる2つの選挙</div>
+      <div class="section-title">2026年4月に行われた2つの選挙</div>
       <div class="election-cards">
         <div class="el-card mayor">
           <div class="el-type">▶ 首長選挙</div>
@@ -3993,7 +4019,6 @@
             <div class="ol-desc">最新の選挙情報はこちらからご確認ください</div>
           </div><span class="ol-arrow">›</span>
         </a>
-      </div>
         <a href="https://www.town.shimanto.lg.jp/life/detail.php?hdnKey=5918" target="_blank" class="ol-item"><span
             class="ol-icon">🗳️</span>
           <div>
@@ -4009,6 +4034,7 @@
           </div><span class="ol-arrow">›</span>
         </a>
       </div>
+      </details>
     </main>
     <footer>
       <div>
@@ -4040,22 +4066,26 @@
     // ========== PAGE NAVIGATION ==========
     const MEMBERS = [
       { name: '緒方 正綱', kana: 'おがた まさつな', role: '議長', term: 'veteran', terms: 5, age: 72, birth: '昭和28年', party: '無所属', av: 'av-green', id: 52 },
-      { name: '下元 真之', kana: 'しももと まさゆき', role: '副議長', term: 'mid', terms: 3, age: 56, birth: '昭和44年', party: '無所属', av: 'av-teal', id: 75 },
+      { name: '林 健三', kana: 'はやし けんぞう', role: '副議長', term: 'veteran', terms: 5, age: 75, birth: '昭和25年', party: '無所属', av: 'av-slate', id: 53 },
       { name: '武田 秀義', kana: 'たけだ ひでよし', role: '議員', term: 'mid', terms: 3, age: 68, birth: '昭和32年', party: '無所属', av: 'av-brown', id: 62 },
       { name: '山本 大輔', kana: 'やまもと だいすけ', role: '議員', term: 'new', terms: 1, age: 48, birth: '昭和52年', party: '無所属', av: 'av-teal', id: 72 },
-      { name: '林 健三', kana: 'はやし けんぞう', role: '議員', term: 'veteran', terms: 5, age: 75, birth: '昭和25年', party: '無所属', av: 'av-slate', id: 53 },
       { name: '村井 眞菜', kana: 'むらい まな', role: '議員', term: 'mid', terms: 2, age: 39, birth: '昭和61年', party: '無所属', av: 'av-red', gender: 'female', id: 70 },
       { name: '佐竹 将典', kana: 'さたけ まさのり', role: '議員', term: 'new', terms: 1, age: 36, birth: '平成2年', party: '無所属', av: 'av-teal', id: 74 },
       { name: '中野 正延', kana: 'なかの まさのぶ', role: '議員', term: 'new', terms: 1, age: 58, birth: '昭和42年', party: '無所属', av: 'av-dark', id: 71 },
+      { name: '小野 雄介', kana: 'おの ゆうすけ', role: '議員', term: 'new', terms: 1, age: 46, birth: '昭和55年', party: '無所属', av: 'av-teal', id: 76 },
       { name: '伴ノ内 珠喜', kana: 'ばんのうち たまき', role: '議員', term: 'new', terms: 1, age: 56, birth: '昭和44年', party: '日本共産党', av: 'av-indigo', id: 73 },
       { name: '中屋 康', kana: 'なかや やすし', role: '議員', term: 'veteran', terms: 5, age: 79, birth: '昭和22年', party: '無所属', av: 'av-warm', id: 63 },
       { name: '水間 淳一', kana: 'みま じゅんいち', role: '議員', term: 'mid', terms: 3, age: 80, birth: '昭和21年', party: '無所属', av: 'av-slate', id: 57 },
       { name: '味元 和義', kana: 'みもと かずよし', role: '議員', term: 'veteran', terms: 4, age: 74, birth: '昭和26年', party: '無所属', av: 'av-brown', id: 60 },
       { name: '橋本 章央', kana: 'はしもと ふみお', role: '議員', term: 'veteran', terms: 4, age: 74, birth: '昭和27年', party: '無所属', av: 'av-dark', id: 67 },
       { name: '堀本 伸一', kana: 'ほりもと しんいち', role: '議員', term: 'veteran', terms: 5, age: 75, birth: '昭和25年', party: '無所属', av: 'av-green', id: 61 },
-      { name: '横田 麻梨子', kana: 'よこた まりこ', role: '議員', term: 'new', terms: 1, age: 41, birth: '昭和60年', party: '無所属', av: 'av-red', gender: 'female', id: null },
-      { name: '小野 ゆうすけ', kana: 'おの ゆうすけ', role: '議員', term: 'new', terms: 1, age: 46, birth: '昭和55年', party: '無所属', av: 'av-teal', id: null },
-    ];
+      { name: '横田 麻梨子', kana: 'よこた まりこ', role: '議員', term: 'new', terms: 1, age: 41, birth: '昭和60年', party: '無所属', av: 'av-red', gender: 'female', id: 77 },
+     ];
+    document.querySelectorAll('[data-count]').forEach(el => {
+      const key = el.dataset.count;
+      el.textContent = MEMBERS.filter(m => key === 'total' ||
+        (key === 'female' ? m.gender === key : m.party === key)).length;
+    });
 
     function buildMembers() {
       const grid = document.getElementById('membersGrid');
@@ -4088,11 +4118,18 @@
         <div class="info-row"><span class="info-icon">💬</span><span class="info-label">得意分野</span><span class="info-value" style="color:#bbb;">準備中</span></div>
       </div>
       <div class="card-footer">
-        ${m.id ? `<a href="https://www.town.shimanto.lg.jp/giin/dtl.php?id=${m.id}" target="_blank" class="official-link-sm">公式プロフィールを見る →</a>` : `<span class="official-link-sm" style="color:#bbb;cursor:default;">公式サイト掲載待ち</span>`}
+        ${m.id ? `<a href="https://www.town.shimanto.lg.jp/giin/dtl.php?id=${m.id}" target="_blank" class="official-link-sm">公式プロフィールを見る →</a>` : `<span class="official-link-sm" style="color:#bbb;cursor:default;">個別リンク未登録</span>`}
       </div>
     </div>`;
       });
     }
+
+    document.addEventListener('click', event => {
+      const link = event.target.closest('a[href="#report"],a[href="#election"]');
+      if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      showPage(link.hash.slice(1));
+    });
 
     function showPage(id, pushHistory = true) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
