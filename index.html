@@ -2657,6 +2657,353 @@
     .brief details,.past>summary {background:#edf4ec;padding:12px 16px;border-radius:10px;margin:1rem 0}
     .brief summary,.past>summary {cursor:pointer}
     .past {max-width:100%;color:inherit;line-height:inherit}
+
+    /* ===== REPORT REDESIGN (WIDE CARDS & VISUALS) ===== */
+    #page-report main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 36px 24px 64px;
+    }
+    .rep-sec {
+      margin-bottom: 52px;
+    }
+    .rep-sec:last-child {
+      margin-bottom: 0;
+    }
+    .rep-kicker {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--river);
+      background: var(--river-pale);
+      padding: 3px 10px;
+      border-radius: 999px;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .rep-h2 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: clamp(1.35rem, 2.8vw, 1.8rem);
+      color: var(--text);
+      line-height: 1.4;
+      margin: 0 0 10px;
+    }
+    .rep-lead {
+      font-size: 0.9rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      max-width: 780px;
+      margin: 0 0 22px;
+    }
+    .rep-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+    .rep-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .rep-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 18px;
+      box-shadow: 0 2px 10px rgba(27, 67, 50, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .rep-illus {
+      width: 100%;
+      height: 86px;
+      border-radius: 8px;
+      background: #f2f8f4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .rep-illus.warm { background: #fff7ed; }
+    .rep-illus.sky  { background: #eff6ff; }
+    .rep-card-num {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--river-light);
+      letter-spacing: 0.06em;
+    }
+    .rep-card-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.4;
+      margin: 0;
+    }
+    .rep-card-stat {
+      display: inline-block;
+      align-self: flex-start;
+      background: #edf5f0;
+      color: #165d50;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+    .rep-card-body {
+      font-size: 0.83rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin: 0;
+    }
+    .rep-info-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--river);
+      border-radius: 10px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rep-info-box.soft {
+      background: #f6fbf7;
+      border-color: #c8e0d0;
+      border-left-color: var(--river);
+    }
+    .rep-info-box h3 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1rem;
+      color: var(--river);
+      margin: 0;
+      line-height: 1.45;
+    }
+    .rep-info-box p {
+      font-size: 0.83rem;
+      color: var(--text-mid);
+      line-height: 1.8;
+      margin: 0;
+    }
+    .rep-quote {
+      background: #fff;
+      border: 1px dashed #b9d5c3;
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-size: 0.79rem;
+      color: #213f36;
+      line-height: 1.7;
+    }
+    .rep-link {
+      color: #165d50;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      align-self: flex-start;
+      margin-top: auto;
+    }
+
+    /* Timeline (3 steps) */
+    .rep-timeline {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      position: relative;
+    }
+    .rep-step {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--river);
+      border-radius: 12px;
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      box-shadow: 0 2px 10px rgba(27, 67, 50, 0.04);
+    }
+    .rep-step.s2 { border-top-color: #0e7490; }
+    .rep-step.s3 { border-top-color: var(--accent); background: #fffcf7; }
+    .rep-step-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .rep-step-date {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-light);
+    }
+    .rep-badge {
+      display: inline-block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .rep-badge.ng { background: #fee2e2; color: #991b1b; }
+    .rep-badge.hold { background: #e0f2fe; color: #075985; }
+    .rep-badge.ok { background: #dcfce7; color: #166534; }
+    .rep-badge.next { background: #ffedd5; color: #9a3412; }
+    .rep-step h3 {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.02rem;
+      margin: 0;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .rep-step p, .rep-step ul {
+      font-size: 0.82rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin: 0;
+    }
+    .rep-step ul { padding-left: 18px; }
+    .rep-step li { margin-bottom: 3px; }
+
+    /* Bill Cards (3 columns) */
+    .bill-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .bill-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 3px 12px rgba(27, 67, 50, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+    .bill-top {
+      padding: 16px 18px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    .bill-top.bridge { background: linear-gradient(135deg, #ecfdf5 0%, #e0f2fe 100%); }
+    .bill-top.road   { background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%); }
+    .bill-top.care   { background: linear-gradient(135deg, #fff7ed 0%, #ffedd5 100%); }
+    .bill-svg {
+      width: 68px;
+      height: 52px;
+      flex-shrink: 0;
+    }
+    .bill-meta {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 5px;
+    }
+    .bill-no {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--text-mid);
+    }
+    .bill-body {
+      padding: 18px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      flex: 1;
+    }
+    .bill-title {
+      font-family: 'Shippori Mincho', serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.4;
+      color: var(--text);
+      margin: 0;
+    }
+    .bill-keybox {
+      background: #f5f9f6;
+      border: 1px solid #d5e6db;
+      border-radius: 8px;
+      padding: 10px 12px;
+    }
+    .bill-keybox.care {
+      background: #fff9f2;
+      border-color: #f3d7ba;
+    }
+    .bill-key-main {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: #165d50;
+      line-height: 1.35;
+    }
+    .bill-keybox.care .bill-key-main { color: #b45309; }
+    .bill-key-sub {
+      font-size: 0.74rem;
+      color: var(--text-light);
+      margin-top: 2px;
+    }
+    .bill-summary {
+      font-size: 0.84rem;
+      color: var(--text-mid);
+      line-height: 1.75;
+      margin: 0;
+    }
+    .bill-details {
+      margin-top: auto;
+      background: #edf4ec;
+      border-radius: 8px;
+      padding: 10px 13px;
+      font-size: 0.8rem;
+      color: var(--text-mid);
+      line-height: 1.7;
+    }
+    .bill-details summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: #165d50;
+    }
+    .bill-details p {
+      margin: 8px 0 8px;
+    }
+    .bill-details a {
+      color: #165d50;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      display: inline-block;
+    }
+    .bill-footer-links {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-mid);
+    }
+    .bill-footer-links a {
+      color: #165d50;
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    @media (max-width: 900px) {
+      .rep-grid-3, .rep-grid-2, .rep-timeline, .bill-grid {
+        grid-template-columns: 1fr;
+      }
+      #page-report main {
+        padding: 24px 14px 48px;
+      }
+    }
   </style>
 </head>
 
@@ -2913,71 +3260,234 @@
         d="M0,40L80,32C160,24,320,8,480,10C640,12,800,32,960,36C1120,40,1280,28,1360,22L1440,16L1440,60L0,60Z" />
     </svg>
     <main>
-      <section class="brief">
-        <small>議会の見える化　／　このサイトの土台として</small>
-        <h2>なぜ、議会のネット配信に注目しているのか</h2>
-        <p>四万十町議会ナビは、「議会をもっと身近に、情報が手元に届く場所へ」という思いから作られた非公式の案内サイトです。その土台となる大切なテーマとして、議会のインターネット配信（議会の見える化）をめぐる経緯を追っています。</p>
-        <article>
-          <small>暮らしの現実</small>
-          <h3>642㎢の広さと、多様な暮らしに合わせた情報発信</h3>
-          <p>四万十町は約642㎢という広大な面積をもつ町です。役場の議場まで傍聴に行くには、住んでいる地区によっては距離の負担が大きく、仕事や育児・介護などの都合で平日の日中に足を運ぶのが難しい人も少なくありません。</p>
-          <p>ケーブルテレビでの放送もありますが、リアルタイムで見られる時間や視聴できる端末が限られ、録画しておかないと自分の好きな時間に見返せないという制約があります。いまの暮らしでは、通勤や家事の合間にスマートフォンで、気になる箇所を倍速再生しながら確認する人も増えています。広報紙や報告会などの要約だけでなく、議論そのものを「いつでも・どこでも・だれでも」自分のペースで見られる環境が求められています。</p>
-        </article>
-        <article>
-          <small>町の条例と他自治体の動き</small>
-          <h3>四万十町議会基本条例の理念と、広がるYouTube活用</h3>
-          <p>四万十町議会自身が定めた「四万十町議会基本条例」でも、642㎢の広大な区域を踏まえ「町民に開かれ、信頼され、魅力ある議会」を目指すこと（前文）、そして「ケーブルテレビ、インターネット、議会広報、議会報告会、議会図書室等の多様な媒体を用いて、町民に対し積極的にその有する情報を発信し、情報の共有を推進するとともに、説明責任を十分に果たさなければならない」（第5条第1項）、「情報技術の発達を踏まえた多様な広報手段を活用する」（第20条第2項）と記されています。</p>
-          <p>こうした「距離・時間・端末の壁をなくし、多様な生活スタイルに合わせて議論を届ける」という考え方から、全国や高知県内の他の自治体でも、多くの人が普段から使い慣れているYouTube等を活用した本会議の録画配信・ライブ中継を取り入れる動きが広がっています。</p>
-          <a href="https://www.town.shimanto.lg.jp/life/detail.php?hdnKey=1001" target="_blank" rel="noopener">四万十町議会基本条例の制定について（町公式サイト・PDF）</a>
-        </article>
-        <p>四万十町議会でも、このテーマについてこれまでどのような話し合いが行われ、どんな課題が挙げられているのか——まずは町の公式会議録から事実の経緯をたどってみます。</p>
+      <!-- SECTION 1: WHY STREAMING MATTERS -->
+      <section class="rep-sec">
+        <span class="rep-kicker">議会の見える化 ／ このサイトの土台</span>
+        <h2 class="rep-h2">なぜ、議会のネット配信に注目しているのか</h2>
+        <p class="rep-lead">「議会をもっと身近に、情報が手元に届く場所へ」という思いから、四万十町議会ナビでは議会のインターネット配信（見える化）をめぐる経緯を追っています。背景には、暮らしの中の3つの壁があります。</p>
+
+        <div class="rep-grid-3">
+          <article class="rep-card">
+            <div class="rep-illus" aria-hidden="true">
+              <svg viewBox="0 0 180 76" width="160" height="68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M8 62 L44 26 L74 52 L104 22 L144 62 Z" fill="#cde7d6"/>
+                <path d="M24 62 Q78 48 130 62" stroke="#5aa98a" stroke-width="5" stroke-linecap="round" fill="none"/>
+                <rect x="134" y="34" width="32" height="28" rx="3" fill="#2d6a4f"/>
+                <rect x="140" y="42" width="6" height="6" fill="#fff"/>
+                <rect x="154" y="42" width="6" height="6" fill="#fff"/>
+                <rect x="146" y="51" width="8" height="11" fill="#d8f3dc"/>
+                <path d="M18 38 C28 32 108 32 126 42" stroke="#e76f51" stroke-width="2.2" stroke-dasharray="4 4"/>
+                <circle cx="18" cy="40" r="5" fill="#e76f51"/>
+              </svg>
+            </div>
+            <span class="rep-card-num">理由 01 ｜ 距離の壁</span>
+            <h3 class="rep-card-title">広大な町で、傍聴は遠くて大変</h3>
+            <span class="rep-card-stat">町の面積 約642㎢</span>
+            <p class="rep-card-body">住んでいる地区によっては役場の議場まで距離の負担が大きく、仕事や育児・介護で平日の日中に足を運ぶのは簡単ではありません。</p>
+          </article>
+
+          <article class="rep-card">
+            <div class="rep-illus warm" aria-hidden="true">
+              <svg viewBox="0 0 180 76" width="160" height="68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="34" y="16" width="68" height="44" rx="6" fill="#fff" stroke="#2d6a4f" stroke-width="3"/>
+                <rect x="42" y="24" width="52" height="28" rx="2" fill="#e6f2ee"/>
+                <line x1="56" y1="64" x2="80" y2="64" stroke="#2d6a4f" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="128" cy="40" r="18" fill="#fff" stroke="#e76f51" stroke-width="3"/>
+                <line x1="128" y1="40" x2="128" y2="29" stroke="#e76f51" stroke-width="2.5" stroke-linecap="round"/>
+                <line x1="128" y1="40" x2="137" y2="44" stroke="#e76f51" stroke-width="2.5" stroke-linecap="round"/>
+              </svg>
+            </div>
+            <span class="rep-card-num">理由 02 ｜ 時間の壁</span>
+            <h3 class="rep-card-title">ケーブル放送は録画しないと見返せない</h3>
+            <span class="rep-card-stat">放送時間・端末に制約</span>
+            <p class="rep-card-body">ケーブルテレビでの放送はありますが、見られる時間や端末が限られ、録画しておかないと好きな時間に見返すのが難しい現状があります。</p>
+          </article>
+
+          <article class="rep-card">
+            <div class="rep-illus sky" aria-hidden="true">
+              <svg viewBox="0 0 180 76" width="160" height="68" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="68" y="10" width="44" height="58" rx="7" fill="#2d6a4f"/>
+                <rect x="73" y="17" width="34" height="42" rx="2" fill="#fff"/>
+                <polygon points="86,31 99,38 86,45" fill="#e76f51"/>
+                <rect x="118" y="20" width="38" height="18" rx="9" fill="#dcfce7"/>
+                <text x="137" y="33" text-anchor="middle" font-size="10" font-weight="700" fill="#166534">1.5x</text>
+                <rect x="24" y="42" width="38" height="18" rx="9" fill="#e0f2fe"/>
+                <text x="43" y="55" text-anchor="middle" font-size="9" font-weight="700" fill="#075985">いつでも</text>
+              </svg>
+            </div>
+            <span class="rep-card-num">理由 03 ｜ 暮らしの変化</span>
+            <h3 class="rep-card-title">スマホで合間に・倍速で見たい人も多い</h3>
+            <span class="rep-card-stat">いつでも・どこでも・だれでも</span>
+            <p class="rep-card-body">通勤や家事の合間にスマホで倍速確認する人も増えています。要約だけでなく議論そのものを自分のペースで見られる環境が求められています。</p>
+          </article>
+        </div>
+
+        <div class="rep-grid-2">
+          <div class="rep-info-box soft">
+            <h3>四万十町議会基本条例にも書かれている理念</h3>
+            <p>町議会自身が定めた条例の前文でも、642㎢の広さを踏まえ「町民に開かれ、信頼され、魅力ある議会」を目指すと記されています。</p>
+            <div class="rep-quote">
+              「議会は、ケーブルテレビ、<strong>インターネット</strong>、議会広報、議会報告会、議会図書室等の多様な媒体を用いて、町民に対し積極的にその有する情報を発信し、情報の共有を推進するとともに、説明責任を十分に果たさなければならない」（第5条第1項）／「情報技術の発達を踏まえた多様な広報手段を活用する」（第20条第2項）
+            </div>
+            <a class="rep-link" href="https://www.town.shimanto.lg.jp/life/detail.php?hdnKey=1001" target="_blank" rel="noopener">四万十町議会基本条例（町公式サイト・PDF）→</a>
+          </div>
+
+          <div class="rep-info-box">
+            <h3>他の自治体でも広がるYouTube等の活用</h3>
+            <p>距離・時間・端末の壁をなくし、多様な生活スタイルに合わせて議論を届けるため、全国や高知県内の他の自治体でも、多くの人が普段から使い慣れている<strong>YouTube等を活用した本会議の録画配信・ライブ中継</strong>を取り入れる動きが広がっています。</p>
+            <p>では四万十町議会では、これまでどのように話し合われてきたのか——下の年表で町の公式会議録から事実の経緯をたどれます。</p>
+          </div>
+        </div>
       </section>
-      <section class="brief">
-        <small>議会の公開　／　会議録から</small>
-        <h2>議会をYouTubeで見られるようにする話は、どうなった？</h2>
-        <p>2024年に配信を求めた陳情は不採択でした。その後も議会で話し合われ、2026年の特別委員会の最終報告では、引き続き検討が必要とされました。</p>
-        <article>
-          <small>2024年3月　陳情第5－14号</small>
-          <h3>委員会も含めた配信を求める陳情</h3>
-          <p>対象は定例会、すべての委員会、全員協議会です。議会運営委員会では全会一致で不採択。本会議では採択に賛成した人が少数で、不採択になりました。</p>
-          <p>委員会では、本会議なら録画配信ができるのでは、という意見も出ました。本会議の配信を早く実現できるよう、方法を議会改革調査特別委員会で検討してほしいとの附帯意見がありました。</p>
-          <a href="https://www.town.shimanto.lg.jp/gijiroku/giji_dtl.php?hdnID=5022&amp;hdnKatugi=130">町の会議録を読む（日程第12・審査報告と採決）</a>
-        </article>
-        <article>
-          <small>2026年　第1回定例会</small>
-          <h3>議会改革調査特別委員会が挙げた課題</h3>
-          <p>今のケーブルテレビ放送とどう役割を分けるか、費用をどうするか、配信を担う人をどう確保するか。最終報告はこの3点を挙げています。</p>
-          <a href="https://www.town.shimanto.lg.jp/gijiroku/giji_dtl.php?hdnID=5222&amp;hdnKatugi=130">町の会議録を読む（最終報告「議会の見える化」）</a>
-        </article>
-        <p>ここで紹介した記録からは、その後の実施状況や、議員一人ひとりの現在の賛否は分かりません。</p>
-        <a href="#election">2027年1月 町議選の日程を見る →</a>
+
+      <!-- SECTION 2: TIMELINE OF STREAMING DISCUSSION -->
+      <section class="rep-sec">
+        <span class="rep-kicker">議会の公開 ／ 会議録からたどる経緯</span>
+        <h2 class="rep-h2">議会をYouTubeで見られるようにする話は、どうなった？</h2>
+        <p class="rep-lead">2024年の陳情は不採択でしたが「本会議の録画配信を特別委で検討してほしい」との附帯意見がつき、2026年の最終報告では「引き続き検討が必要」とされました。</p>
+
+        <div class="rep-timeline">
+          <article class="rep-step">
+            <div class="rep-step-head">
+              <span class="rep-step-date">STEP 1 ｜ 2024年3月</span>
+              <span class="rep-badge ng">不採択（附帯意見あり）</span>
+            </div>
+            <h3>委員会も含めた配信を求める陳情（陳情第5-14号）</h3>
+            <p>定例会・全委員会・全員協議会の配信を求める陳情。議会運営委は全会一致で不採択、本会議は起立少数で不採択でした。</p>
+            <p>一方で<strong>「本会議なら録画配信ができるのでは」「議会改革調査特別委員会で早期実現を検討してほしい」</strong>との附帯意見がつきました。</p>
+            <a class="rep-link" href="https://www.town.shimanto.lg.jp/gijiroku/giji_dtl.php?hdnID=5022&amp;hdnKatugi=130" target="_blank" rel="noopener">町の会議録を読む（日程第12）→</a>
+          </article>
+
+          <article class="rep-step s2">
+            <div class="rep-step-head">
+              <span class="rep-step-date">STEP 2 ｜ 2026年 第1回定例会</span>
+              <span class="rep-badge hold">引き続き検討</span>
+            </div>
+            <h3>議会改革調査特別委員会の最終報告「議会の見える化」</h3>
+            <p>特別委員会の最終報告では、実現に向けて次の3点が課題として挙げられました。</p>
+            <ul>
+              <li>今のケーブルテレビ放送との役割分担</li>
+              <li>かかる費用をどうするか</li>
+              <li>配信を担う人をどう確保するか</li>
+            </ul>
+            <a class="rep-link" href="https://www.town.shimanto.lg.jp/gijiroku/giji_dtl.php?hdnID=5222&amp;hdnKatugi=130" target="_blank" rel="noopener">町の会議録を読む（最終報告）→</a>
+          </article>
+
+          <article class="rep-step s3">
+            <div class="rep-step-head">
+              <span class="rep-step-date">STEP 3 ｜ これから</span>
+              <span class="rep-badge next">2027年1月 町議選</span>
+            </div>
+            <h3>現在の状況と、これからの町議会</h3>
+            <p>公開されている会議録からは、その後の配信実施状況や、議員一人ひとりの現在の賛否は分かりません。</p>
+            <p>2027年1月19日告示・24日投票で次の四万十町議会議員選挙が行われます。</p>
+            <a class="rep-link" href="#election">2027年1月 町議選の日程を見る →</a>
+          </article>
+        </div>
       </section>
-      <section class="brief">
-        <small>2026年12月定例会　／　議案から3件（12月17日採決済み）</small>
-        <h2>暮らしにどう関わる？</h2>
-        <p>12月16日時点の議案説明資料をAIで要約し、12月17日の<a href="https://www.town.shimanto.lg.jp/gijiroku/giji_dtl.php?hdnFlg=9&amp;hdnID=5296" target="_blank" rel="noopener">議決書目次</a>で採決結果を確認しました。下記3件はいずれも<strong>12月17日に原案通り可決</strong>されています。</p>
-        <article>
-          <small>議案第91号　／　下津井・橋　／　12月17日 原案通り可決</small>
-          <h3>宗海橋の修繕費を増やす案（原案通り可決）</h3>
-          <p>橋の古い塗装を落とす工法を変えるため、工事の契約額を1,699万5千円増やす議案で、12月17日に原案通り可決されました。</p>
-          <details><summary>もう少し詳しく</summary><p>現地で再検討した結果、薬剤で塗装を落とすのが難しいと分かり、循環式ブラスト工法へ変更する内容です。契約額は9,894万5千円から1億1,594万円になります。</p></details>
-          <a href="https://www.town.shimanto.lg.jp/data/fd_05file/downfile68052.pdf#page=16" target="_blank" rel="noopener">町の議案説明資料（PDF・資料13ページ）</a>
-        </article>
-        <article>
-          <small>議案第92号　／　若井川・道路　／　12月17日 原案通り可決</small>
-          <h3>新田下ヤシキ線を町道にする案（原案通り可決）</h3>
-          <p>若井川地区から要望のあった長さ570メートルの生活道路を町道に認定して町が維持管理する議案で、12月17日に原案通り可決されました。</p>
-          <details><summary>もう少し詳しく</summary><p>国道56号へ通じ、沿線の人が災害時に避難したり、別の町道を迂回したりする際にも使う道です。資料には位置図があります。</p></details>
-          <a href="https://www.town.shimanto.lg.jp/data/fd_05file/downfile68052.pdf#page=18" target="_blank" rel="noopener">町の議案説明資料（PDF・資料15ページ）</a>
-        </article>
-        <article>
-          <small>議案第99号　／　福祉・施設運営　／　12月17日 原案通り可決</small>
-          <h3>「梼原みどりの家」の運営はどう変わる？（原案通り可決）</h3>
-          <p>施設を設置した高幡障害者支援施設組合を2027年3月末に解散するため、関係する5市町で協議する議案で、12月17日に原案通り可決されました。</p>
-          <details><summary>もう少し詳しく</summary><p>現在の指定管理者が独立採算で運営を続けたいとしています。今回の議決の対象は組合の解散に向けた協議です。施設の閉鎖を決める議案ではありません。</p></details>
-          <a href="https://www.town.shimanto.lg.jp/data/fd_05file/downfile68052.pdf#page=77" target="_blank" rel="noopener">町の議案説明資料（PDF・資料74ページ）</a>
-        </article>
-        <p><a href="https://www.town.shimanto.lg.jp/data/fd_12file/downfile68264.pdf" target="_blank" rel="noopener">令和8年12月定例会 議決書目次（PDF）</a> ／ <a href="https://www.town.shimanto.lg.jp/gijiroku/giji_kaisai.php?hdnID=68" target="_blank" rel="noopener">12月定例会の資料一覧へ →</a></p>
+
+      <!-- SECTION 3: DEC 2026 BILLS (3-COLUMN CARDS) -->
+      <section class="rep-sec">
+        <span class="rep-kicker">2026年12月定例会 ／ 議案から3件ピックアップ</span>
+        <h2 class="rep-h2">暮らしにどう関わる？ 12月の主な議案と結果</h2>
+        <p class="rep-lead">12月16日時点の議案説明資料をAIで要約し、12月17日の<a href="https://www.town.shimanto.lg.jp/gijiroku/giji_dtl.php?hdnFlg=9&amp;hdnID=5296" target="_blank" rel="noopener" style="color:#165d50;font-weight:700;">議決書目次</a>で採決結果を確認しました。下記3件はいずれも<strong>12月17日に原案通り可決</strong>されています。</p>
+
+        <div class="bill-grid">
+          <!-- Bill 91 -->
+          <article class="bill-card">
+            <div class="bill-top bridge">
+              <svg class="bill-svg" viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M6 48 Q24 42 40 48 T74 48" stroke="#38bdf8" stroke-width="4" stroke-linecap="round"/>
+                <path d="M8 32 L72 32" stroke="#155c49" stroke-width="4" stroke-linecap="round"/>
+                <path d="M16 32 Q40 12 64 32" stroke="#2d6a4f" stroke-width="3" fill="none"/>
+                <line x1="22" y1="32" x2="22" y2="46" stroke="#155c49" stroke-width="4"/>
+                <line x1="58" y1="32" x2="58" y2="46" stroke="#155c49" stroke-width="4"/>
+              </svg>
+              <div class="bill-meta">
+                <span class="rep-badge ok">12/17 原案通り可決</span>
+                <span class="bill-no">議案第91号 ／ 下津井・橋</span>
+              </div>
+            </div>
+            <div class="bill-body">
+              <h3 class="bill-title">宗海橋の修繕費を増やす</h3>
+              <div class="bill-keybox">
+                <div class="bill-key-main">契約額 ＋1,699.5万円</div>
+                <div class="bill-key-sub">9,894.5万円 → 1億1,594万円</div>
+              </div>
+              <p class="bill-summary">橋の古い塗装を落とす工法を変更するため、工事の契約額を増やす議案です。</p>
+              <details class="bill-details">
+                <summary>詳しい理由・町の公式資料を見る</summary>
+                <p>現地で再検討した結果、薬剤で塗装を落とすのが難しいと分かり、循環式ブラスト工法へ変更する内容です。</p>
+                <a href="https://www.town.shimanto.lg.jp/data/fd_05file/downfile68052.pdf#page=16" target="_blank" rel="noopener">町の議案説明資料（PDF・資料13ページ）→</a>
+              </details>
+            </div>
+          </article>
+
+          <!-- Bill 92 -->
+          <article class="bill-card">
+            <div class="bill-top road">
+              <svg class="bill-svg" viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M6 46 L26 20 L46 46 Z" fill="#a7f3d0"/>
+                <path d="M36 46 L56 16 L76 46 Z" fill="#6ee7b7"/>
+                <path d="M26 56 L36 28 L44 28 L54 56 Z" fill="#374151"/>
+                <line x1="40" y1="33" x2="40" y2="52" stroke="#fff" stroke-width="2" stroke-dasharray="4 4"/>
+              </svg>
+              <div class="bill-meta">
+                <span class="rep-badge ok">12/17 原案通り可決</span>
+                <span class="bill-no">議案第92号 ／ 若井川・道路</span>
+              </div>
+            </div>
+            <div class="bill-body">
+              <h3 class="bill-title">新田下ヤシキ線を町道に認定</h3>
+              <div class="bill-keybox">
+                <div class="bill-key-main">長さ 570m を町道化</div>
+                <div class="bill-key-sub">町が維持管理する生活道路へ</div>
+              </div>
+              <p class="bill-summary">若井川地区から要望があった生活道路を町道に認定し、町が維持管理する議案です。</p>
+              <details class="bill-details">
+                <summary>詳しい理由・町の公式資料を見る</summary>
+                <p>国道56号へ通じ、沿線の人が災害時に避難したり、別の町道を迂回したりする際にも使う道です。資料には位置図があります。</p>
+                <a href="https://www.town.shimanto.lg.jp/data/fd_05file/downfile68052.pdf#page=18" target="_blank" rel="noopener">町の議案説明資料（PDF・資料15ページ）→</a>
+              </details>
+            </div>
+          </article>
+
+          <!-- Bill 99 -->
+          <article class="bill-card">
+            <div class="bill-top care">
+              <svg class="bill-svg" viewBox="0 0 80 60" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M16 28 L40 10 L64 28 V52 H16 Z" fill="#fed7aa" stroke="#c2410c" stroke-width="2.5" stroke-linejoin="round"/>
+                <rect x="33" y="36" width="14" height="16" rx="2" fill="#fff"/>
+                <path d="M40 28 C40 28 34 24 34 20.5 C34 18.5 35.8 17.5 37.5 18.5 C38.5 19.1 39.4 20 40 20.8 C40.6 20 41.5 19.1 42.5 18.5 C44.2 17.5 46 18.5 46 20.5 C46 24 40 28 40 28 Z" fill="#ea580c"/>
+              </svg>
+              <div class="bill-meta">
+                <span class="rep-badge ok">12/17 原案通り可決</span>
+                <span class="bill-no">議案第99号 ／ 福祉・施設</span>
+              </div>
+            </div>
+            <div class="bill-body">
+              <h3 class="bill-title">「梼原みどりの家」の運営体制</h3>
+              <div class="bill-keybox care">
+                <div class="bill-key-main">2027年3月末 組合解散協議</div>
+                <div class="bill-key-sub">※施設の閉鎖を決める議案ではない</div>
+              </div>
+              <p class="bill-summary">施設を設置した高幡障害者支援施設組合を解散するため、関係する5市町で協議する議案です。</p>
+              <details class="bill-details">
+                <summary>詳しい理由・町の公式資料を見る</summary>
+                <p>現在の指定管理者が独立採算で運営を続けたいとしています。今回の議決の対象は組合の解散に向けた協議であり、施設の閉鎖を決める議案ではありません。</p>
+                <a href="https://www.town.shimanto.lg.jp/data/fd_05file/downfile68052.pdf#page=77" target="_blank" rel="noopener">町の議案説明資料（PDF・資料74ページ）→</a>
+              </details>
+            </div>
+          </article>
+        </div>
+
+        <div class="bill-footer-links">
+          <span>一次資料（四万十町公式サイト）：</span>
+          <div style="display:flex;gap:16px;flex-wrap:wrap;">
+            <a href="https://www.town.shimanto.lg.jp/data/fd_12file/downfile68264.pdf" target="_blank" rel="noopener">令和8年12月定例会 議決書目次（PDF）→</a>
+            <a href="https://www.town.shimanto.lg.jp/gijiroku/giji_kaisai.php?hdnID=68" target="_blank" rel="noopener">12月定例会の資料一覧へ →</a>
+          </div>
+        </div>
       </section>
     </main>
     <footer>
