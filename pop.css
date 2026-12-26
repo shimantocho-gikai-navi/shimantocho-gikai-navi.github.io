@@ -1645,9 +1645,8 @@ footer a,
   to { opacity: 0; }
 }
 
-@keyframes fA2 {
-  0%, 69% { opacity: 1; }
-  70%, 100% { opacity: 0; }
+@keyframes dasu {
+  to { opacity: 1; }
 }
 
 @keyframes koto {
@@ -1731,6 +1730,12 @@ footer a,
   color: var(--ink);
 }
 
+.bikkuri.hatena {
+  right: auto;
+  left: -4px;
+  background: var(--sora);
+}
+
 /* トップの初回演出（選挙ページ・議員紹介・結果・訂正履歴には付けない） */
 body.top-anim .side .logo i {
   display: inline-block;
@@ -1764,12 +1769,13 @@ body.top-anim .duo .ch .think {
 
 body.top-anim .duo .ch .af {
   opacity: 0;
-  animation: fA2 2.4s steps(1) 2.85s infinite !important;
+  /* 「！」と同時に両手をあげ、3秒後ににっこりへ交代 */
+  animation: dasu .01s 2.85s forwards, kesu .01s 5.85s forwards !important;
 }
 
 body.top-anim .duo .ch .af + img {
   opacity: 0;
-  animation: fB 2.4s steps(1) 2.85s infinite !important;
+  animation: dasu .01s 5.85s forwards !important;
 }
 
 body.top-anim .dots i {
@@ -1783,6 +1789,10 @@ body.top-anim .dots i:nth-child(4) { animation-delay: 2.58s; }
 
 body.top-anim .bikkuri {
   animation: pop1 .7s var(--boyo) 2.85s both;
+}
+
+body.top-anim .bikkuri.hatena {
+  animation-delay: 1.7s;
 }
 
 /* トップ以外から直接開いたときは、thinkを隠して通常2コマ静止/待機状態に */
@@ -2008,10 +2018,10 @@ body.top-anim .panel.lead .fuki {
     opacity: 0 !important;
   }
   body .duo .af {
-    opacity: 1 !important;
+    opacity: 0 !important;
   }
   body .duo .af + img {
-    opacity: 0 !important;
+    opacity: 1 !important;
   }
   .pre {
     transform: none !important;
@@ -2044,11 +2054,11 @@ body.stop .duo .think {
 }
 
 body.stop .duo .af {
-  opacity: 1 !important;
+  opacity: 0 !important;
 }
 
 body.stop .duo .af + img {
-  opacity: 0 !important;
+  opacity: 1 !important;
 }
 
 body.stop .pre {
