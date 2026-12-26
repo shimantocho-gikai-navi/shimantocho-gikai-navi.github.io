@@ -1,0 +1,2079 @@
+/* ==========================================================================
+   四万十町議会ナビ ポップ化スタイル（A案：見た目ポップ・中身まじめ）
+   見本 ../四万十町議会ナビ_ポップ見本/index.html 準拠
+   ========================================================================== */
+
+:root {
+  --ink: #1c1c1c;
+  --paper: #faf8f2;
+  --ki: #ffc93c;
+  --sora: #8fd3e8;
+  --waka: #86cfa8;
+  --dai: #ffab6b;
+  --momo: #f9b4bd;
+  --gray: #eceae3;
+  --line: 2.5px solid var(--ink);
+
+  /* 旧CSS変数もポップ調へ上書き（直書き参照の色抜け防止） */
+  --river: #1c1c1c;
+  --river-light: #333333;
+  --river-pale: #eceae3;
+  --water: #86cfa8;
+  --sand: #faf8f2;
+  --text: #1c1c1c;
+  --text-mid: #2f2f2f;
+  --text-light: #555555;
+  --accent: #1c1c1c;
+  --accent2: #ffab6b;
+  --vote: #1c1c1c;
+  --vote-pale: #eceae3;
+  --border: #1c1c1c;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font: 400 17px/1.8 "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif !important;
+  color: var(--ink) !important;
+  background-color: var(--paper) !important;
+  background-image: linear-gradient(#ece7d8 2px, transparent 2px), linear-gradient(90deg, #ece7d8 2px, transparent 2px) !important;
+  background-size: 72px 72px !important;
+  background-position: center top !important;
+  overflow-x: clip;
+}
+
+h1, h2, h3, h4, .maru,
+.section-title, .rep-h2, .rep-card-title, .bill-title, .about-title, .about-card-title,
+.member-name, .el-name, .cp-name, .goal-title, .supp-title, .reassure-title, .step-title,
+.access-head, .footer-logo, .whatis-title, .bg-box h3, .tips-box h3 {
+  font-family: "Zen Maru Gothic", "BIZ UDPGothic", sans-serif !important;
+  font-weight: 900;
+  line-height: 1.38;
+  color: var(--ink);
+  word-break: auto-phrase;
+}
+
+p, .go, li, dd, dt {
+  word-break: auto-phrase;
+}
+
+/* 影と明朝体を全ページから除去 */
+* {
+  box-shadow: none !important;
+  text-shadow: none !important;
+}
+
+a {
+  color: var(--ink);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+:focus-visible {
+  outline: 4px solid #1565c0 !important;
+  outline-offset: 3px !important;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* ===== 2カラム骨格（PC：左340px固定＋右720px、スマホ：1列） ===== */
+.wrap {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 720px);
+  justify-content: center;
+  gap: 48px;
+  padding: 0 24px;
+}
+
+.side {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  min-height: 100vh;
+  max-height: 100vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px 0;
+  text-align: center;
+}
+
+.side .logo {
+  display: inline-block;
+  text-decoration: none;
+  font-family: "Zen Maru Gothic", "BIZ UDPGothic", sans-serif !important;
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.25;
+  color: var(--ink) !important;
+  cursor: pointer;
+}
+
+.side .logo small {
+  display: block;
+  font-size: 17px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.side .logo i {
+  font-style: normal;
+  background: linear-gradient(transparent 62%, var(--c) 62%);
+  padding: 0 1px;
+}
+
+.side-sub {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.unof {
+  border: var(--line);
+  border-radius: 99px;
+  background: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 4px 14px;
+  align-self: center;
+  color: var(--ink);
+}
+
+.duo {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+/* 2コマ切り替えキャラ */
+.ch {
+  position: relative;
+  display: inline-block;
+  width: 130px;
+  aspect-ratio: 420 / 560;
+}
+
+.ch img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom;
+  display: block;
+}
+
+.ch img + img {
+  animation: fB 2.4s steps(1) infinite;
+}
+
+.ch img:first-child:not(:only-child) {
+  animation: fA 2.4s steps(1) infinite;
+}
+
+.ch.late img {
+  animation-delay: -1.1s !important;
+}
+
+.ch.still img {
+  animation: none !important;
+}
+
+@keyframes fA {
+  0%, 69% { opacity: 1; }
+  70%, 100% { opacity: 0; }
+}
+
+@keyframes fB {
+  0%, 69% { opacity: 0; }
+  70%, 100% { opacity: 1; }
+}
+
+/* サイドナビ */
+.side-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 4px;
+  background: transparent !important;
+  padding: 0 !important;
+  position: static !important;
+}
+
+.side-nav a {
+  display: inline-block;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 5px 12px;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  background: #fff;
+  color: var(--ink);
+  transition: background 0.15s, color 0.15s;
+}
+
+.side-nav a:hover,
+.side-nav a.active {
+  background: var(--ink);
+  color: #fff;
+}
+
+.side-tools {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 2px;
+}
+
+.motion-toggle {
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 99px;
+  padding: 5px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.motion-toggle:hover,
+.motion-toggle[aria-pressed="true"] {
+  background: var(--ink);
+  color: #fff;
+}
+
+/* 右カラム本体 */
+.main-col {
+  padding: 28px 0 60px;
+  min-width: 0;
+}
+
+.page main,
+#page-report main {
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ===== 流れる絵の帯・トップパネル ===== */
+.band {
+  overflow: hidden;
+  margin-bottom: 28px;
+  border-radius: 14px;
+  border: var(--line);
+}
+
+.tiles {
+  display: flex;
+  width: max-content;
+  animation: sl 36s linear infinite;
+}
+
+@keyframes sl {
+  to { transform: translateX(-50%); }
+}
+
+.tiles span {
+  width: 120px;
+  height: 104px;
+  display: grid;
+  place-items: center;
+}
+
+.tiles svg {
+  width: 62px;
+  height: 62px;
+}
+
+.panel {
+  display: block;
+  width: 100%;
+  text-align: left;
+  text-decoration: none;
+  border: var(--line);
+  border-radius: 18px;
+  background: var(--c, var(--gray));
+  padding: 22px 24px;
+  margin-bottom: 18px;
+  position: relative;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.panel h2 {
+  font-size: 25px;
+  margin: 0;
+}
+
+.panel p {
+  margin-top: 6px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.go {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #fff;
+  border: var(--line);
+  border-radius: 99px;
+  margin-top: 14px;
+  padding-left: 22px;
+  font-weight: 700;
+  font-size: 16px;
+  max-width: 360px;
+  min-height: 52px;
+  overflow: hidden;
+  color: var(--ink);
+}
+
+.go b {
+  align-self: stretch;
+  width: 60px;
+  display: grid;
+  place-items: center;
+  border-left: var(--line);
+  background: var(--c, var(--gray));
+  font-size: 22px;
+  color: var(--ink);
+}
+
+.panel:hover .go b {
+  background: var(--ink);
+  color: #fff;
+}
+
+.panel.lead {
+  padding: 28px 26px 28px 176px;
+  margin-top: 38px;
+  min-height: 230px;
+}
+
+.panel.lead h2 {
+  font-size: 31px;
+}
+
+.panel.lead .ch {
+  position: absolute;
+  left: 16px;
+  bottom: 0;
+  width: 148px;
+}
+
+.fuki {
+  position: absolute;
+  top: -24px;
+  left: 170px;
+  background: #fff;
+  border: var(--line);
+  border-radius: 99px;
+  padding: 4px 18px;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--ink);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 72px 1fr;
+  gap: 16px;
+  align-items: center;
+}
+
+.row svg {
+  width: 68px;
+  height: 68px;
+}
+
+/* ===== 共通の白黒「事実の箱」と「たしかめた札」 ===== */
+.fact {
+  border: var(--line);
+  border-radius: 14px;
+  background: #fff;
+  padding: 18px 20px;
+  margin-bottom: 22px;
+  color: var(--ink);
+}
+
+.fact h3 {
+  font-size: 19px;
+  margin-bottom: 8px;
+}
+
+.fact p {
+  font-size: 16px;
+  line-height: 1.8;
+  margin-bottom: 8px;
+}
+
+.fact p:last-child {
+  margin-bottom: 0;
+}
+
+.fact ul {
+  padding-left: 1.3em;
+  margin: 6px 0 8px;
+}
+
+.fact li {
+  font-size: 16px;
+  line-height: 1.75;
+  margin-bottom: 4px;
+}
+
+.src {
+  border-top: 1.5px dashed #777;
+  margin-top: 14px;
+  padding-top: 10px;
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.src b {
+  display: inline-block;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 4px;
+  padding: 0 8px;
+  margin-right: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.src a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 700;
+}
+
+h2.sec,
+.section-title {
+  font-size: 24px !important;
+  margin: 34px 0 14px !important;
+  color: var(--ink) !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.section-title::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: var(--ink);
+}
+
+/* ===== お知らせ（自動取り込み） ===== */
+.news-list-pop {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.news-list-pop li {
+  border-bottom: 1.5px solid #ddd;
+  padding: 10px 0;
+}
+
+.news-list-pop li:last-child {
+  border-bottom: 0;
+}
+
+.news-list-pop a {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 12px;
+  text-decoration: none;
+  color: var(--ink);
+  align-items: baseline;
+}
+
+.news-list-pop a:hover .news-title-pop {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.news-list-pop time {
+  font-size: 14px;
+  color: #555;
+  white-space: nowrap;
+}
+
+.news-title-pop {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+/* ===== 下層ページ共通の戻るボタン＆見出し（.hd / .page-hero着替え） ===== */
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #fff;
+  border: var(--line);
+  border-radius: 99px;
+  padding: 8px 22px;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--ink);
+  margin-bottom: 18px;
+}
+
+.back:hover {
+  background: var(--ink);
+  color: #fff;
+}
+
+.wave {
+  display: none !important;
+}
+
+.page-hero,
+.hero-red-wrap {
+  background: var(--gray) !important;
+  border: var(--line) !important;
+  border-radius: 18px !important;
+  padding: 24px 26px !important;
+  margin-bottom: 22px !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-red-wrap .page-hero {
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  background: transparent !important;
+}
+
+.page-hero::after {
+  content: none !important;
+}
+
+#page-members .page-hero { background: var(--sora) !important; }
+#page-report .page-hero  { background: var(--waka) !important; }
+#page-chosei .page-hero  { background: var(--momo) !important; }
+#page-guide .page-hero   { background: var(--gray) !important; }
+#page-election .hero-red-wrap,
+#page-election .hd       { background: var(--ki) !important; }
+
+.page-hero .breadcrumb,
+.hd .breadcrumb {
+  font-size: 13px !important;
+  color: var(--ink) !important;
+  margin-bottom: 8px !important;
+  letter-spacing: 0.04em;
+}
+
+.page-hero .breadcrumb a,
+.hd .breadcrumb a {
+  color: var(--ink) !important;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.page-hero h1,
+.hd h1 {
+  font-size: 31px !important;
+  color: var(--ink) !important;
+  margin: 0 0 8px !important;
+  line-height: 1.3 !important;
+}
+
+.page-hero p,
+.hero-red .hero-text-box p,
+.hd p {
+  font-size: 16px !important;
+  color: var(--ink) !important;
+  font-weight: 400 !important;
+  line-height: 1.75 !important;
+  max-width: none !important;
+  margin: 0;
+}
+
+/* 見出し＋キャラ横並び（選挙・読み方・配信） */
+.hd {
+  background: var(--c, var(--ki));
+  border: var(--line);
+  border-radius: 18px;
+  padding: 24px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 22px;
+}
+
+.hd .ch {
+  width: 96px;
+  margin-bottom: -24px;
+  flex: none;
+}
+
+.sec-with-chara {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.sec-with-chara .ch {
+  width: 82px;
+  flex: none;
+}
+
+/* ===== 運営と中立性（#about-site） ===== */
+#about-site.about-sec {
+  margin: 38px 0 32px !important;
+  scroll-margin-top: 24px;
+}
+
+#about-site .about-head {
+  display: block;
+  margin-bottom: 14px;
+}
+
+#about-site .about-title {
+  font-size: 24px !important;
+  color: var(--ink) !important;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+#about-site .about-title::after {
+  background: var(--ink);
+  height: 2px;
+}
+
+#about-site .about-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+
+#about-site .about-card,
+#about-site .about-card.is-lead {
+  background: #fff !important;
+  border: var(--line) !important;
+  border-radius: 14px !important;
+  padding: 18px 20px !important;
+}
+
+#about-site .about-icon {
+  background: var(--gray) !important;
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+}
+
+#about-site .about-kicker {
+  color: var(--ink) !important;
+  background: var(--gray);
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 13px;
+}
+
+#about-site .about-card-title {
+  font-size: 18px !important;
+  margin-top: 4px;
+}
+
+#about-site .about-card-body,
+#about-site .about-card-body p,
+#about-site .about-list li {
+  font-size: 16px !important;
+  color: var(--ink) !important;
+  line-height: 1.8 !important;
+}
+
+#about-site .about-mail {
+  color: var(--ink) !important;
+}
+
+#about-site .about-history {
+  margin-top: 16px;
+  background: #fff !important;
+  border: var(--line) !important;
+  border-radius: 14px !important;
+  padding: 16px 20px !important;
+}
+
+#about-site .about-history-title {
+  font-size: 17px !important;
+  color: var(--ink) !important;
+}
+
+#about-site .about-history-list {
+  font-size: 15px !important;
+  color: var(--ink) !important;
+}
+
+/* ===== 議員紹介（#page-members：白黒線・全員同じ見た目） ===== */
+.stats-bar {
+  background: #fff !important;
+  border: var(--line) !important;
+  border-radius: 14px;
+  padding: 16px 20px !important;
+  margin-bottom: 16px;
+  gap: 20px;
+}
+
+.stat-num {
+  font-family: "Zen Maru Gothic", "BIZ UDPGothic", sans-serif !important;
+  color: var(--ink) !important;
+  font-size: 28px !important;
+}
+
+.stat-label {
+  font-size: 13px !important;
+  color: #555 !important;
+}
+
+.stat-div {
+  background: #ccc !important;
+}
+
+.filter-bar {
+  padding: 0 0 18px !important;
+  gap: 8px;
+}
+
+.filter-label {
+  font-size: 14px !important;
+  color: var(--ink) !important;
+  font-weight: 700;
+}
+
+.filter-btn {
+  padding: 7px 14px !important;
+  border-radius: 99px !important;
+  border: 2px solid var(--ink) !important;
+  background: #fff !important;
+  color: var(--ink) !important;
+  font-size: 14px !important;
+  font-weight: 700;
+  font-family: "BIZ UDPGothic", sans-serif !important;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background: var(--ink) !important;
+  color: #fff !important;
+}
+
+.supp-note {
+  background: #fff !important;
+  border: var(--line) !important;
+  border-radius: 14px !important;
+  color: var(--ink) !important;
+  font-size: 15px !important;
+  line-height: 1.75 !important;
+  padding: 16px 18px !important;
+}
+
+.supp-note a {
+  color: var(--ink) !important;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.members-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
+
+.member-card {
+  background: #fff !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 12px !important;
+}
+
+.member-card:hover {
+  transform: none !important;
+  border-color: var(--ink) !important;
+}
+
+.role-badge,
+.role-gichou,
+.role-fuku {
+  background: var(--ink) !important;
+  color: #fff !important;
+  font-size: 12px !important;
+  font-weight: 700;
+  border-radius: 0 0 8px 0;
+}
+
+/* 全15名の丸と札を強制統一（党派・当選回数・頭文字丸すべて同色） */
+.member-avatar,
+.mp-avatar,
+.av-green, .av-teal, .av-brown, .av-slate, .av-red, .av-indigo, .av-dark, .av-warm {
+  background: var(--gray) !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+  border: 2px solid var(--ink) !important;
+  font-family: "Zen Maru Gothic", "BIZ UDPGothic", sans-serif !important;
+}
+
+.tag,
+.tag-none, .tag-jcp, .tag-veteran, .tag-mid, .tag-new {
+  background: var(--gray) !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--ink) !important;
+  font-size: 13px !important;
+  font-weight: 700;
+  border-radius: 6px !important;
+  padding: 2px 8px !important;
+}
+
+.member-name {
+  font-size: 19px !important;
+}
+
+.member-kana {
+  font-size: 13px !important;
+  color: #555 !important;
+}
+
+.info-row {
+  font-size: 15px !important;
+  border-bottom-color: #ddd !important;
+}
+
+.info-label {
+  color: #555 !important;
+  width: 68px !important;
+}
+
+.info-value {
+  color: var(--ink) !important;
+}
+
+.term-dot {
+  background: var(--ink) !important;
+}
+
+.term-dot.e {
+  background: #d8d5cc !important;
+}
+
+.card-body,
+.card-footer {
+  border-top-color: #ddd !important;
+}
+
+.official-link-sm {
+  font-size: 14px !important;
+  font-weight: 700;
+  color: var(--ink) !important;
+  border-bottom: 2px solid var(--ink) !important;
+}
+
+/* ===== 議会レポート（#page-report） ===== */
+.rep-sec {
+  margin-bottom: 42px !important;
+  scroll-margin-top: 20px;
+}
+
+.rep-kicker {
+  background: var(--ink) !important;
+  color: #fff !important;
+  font-size: 13px !important;
+  padding: 3px 10px !important;
+  border-radius: 6px !important;
+}
+
+.rep-h2 {
+  font-size: 24px !important;
+  margin-top: 8px !important;
+}
+
+.rep-lead {
+  font-size: 16px !important;
+  color: var(--ink) !important;
+  line-height: 1.8 !important;
+  background: #fff;
+  border: 2px solid var(--ink);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.rep-lead a {
+  color: var(--ink) !important;
+}
+
+.rep-grid-3,
+.rep-grid-2,
+.rep-timeline,
+.bill-grid {
+  grid-template-columns: 1fr !important;
+  gap: 16px !important;
+}
+
+.rep-card,
+.rep-info-box,
+.rep-info-box.soft,
+.rep-step,
+.rep-step.s2,
+.rep-step.s3,
+.bill-card,
+.bill-footer-links {
+  background: #fff !important;
+  border: var(--line) !important;
+  border-radius: 14px !important;
+}
+
+.rep-illus,
+.rep-illus.warm,
+.rep-illus.sky {
+  background: var(--paper) !important;
+  border: 1.5px solid #ddd;
+}
+
+.rep-card-num,
+.rep-step-date,
+.bill-no {
+  font-size: 14px !important;
+  color: #444 !important;
+}
+
+.rep-card-stat {
+  background: var(--gray) !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--ink);
+  font-size: 14px !important;
+}
+
+.rep-card-body,
+.rep-info-box p,
+.rep-step p,
+.rep-step ul,
+.bill-summary,
+.bill-details,
+.bill-footer-links {
+  font-size: 16px !important;
+  color: var(--ink) !important;
+  line-height: 1.8 !important;
+}
+
+.rep-info-box h3,
+.rep-step h3 {
+  font-size: 19px !important;
+  color: var(--ink) !important;
+}
+
+.rep-quote {
+  background: var(--paper) !important;
+  border: 1.5px dashed var(--ink) !important;
+  color: var(--ink) !important;
+  font-size: 15px !important;
+}
+
+.rep-link,
+.bill-details a,
+.bill-footer-links a {
+  color: var(--ink) !important;
+  font-size: 15px !important;
+}
+
+.rep-badge,
+.rep-badge.ng,
+.rep-badge.hold,
+.rep-badge.ok,
+.rep-badge.next {
+  background: var(--gray) !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--ink);
+  font-size: 13px !important;
+  padding: 2px 10px !important;
+}
+
+.bill-top,
+.bill-top.bridge,
+.bill-top.road,
+.bill-top.care {
+  background: var(--paper) !important;
+  border-bottom: 2px solid var(--ink) !important;
+}
+
+.bill-keybox,
+.bill-keybox.care {
+  background: var(--gray) !important;
+  border: 2px solid var(--ink) !important;
+}
+
+.bill-key-main,
+.bill-keybox.care .bill-key-main {
+  color: var(--ink) !important;
+  font-size: 18px !important;
+}
+
+.bill-key-sub {
+  color: #444 !important;
+  font-size: 14px !important;
+}
+
+.bill-details {
+  background: var(--paper) !important;
+  border: 1.5px solid var(--ink);
+}
+
+.bill-details summary {
+  color: var(--ink) !important;
+}
+
+/* ===== 傍聴ガイド（#page-chosei） ===== */
+.reassure {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px !important;
+  margin-bottom: 32px !important;
+}
+
+.reassure-item {
+  background: #fff !important;
+  border: var(--line) !important;
+  border-radius: 14px !important;
+  padding: 18px 14px !important;
+}
+
+.reassure-title {
+  color: var(--ink) !important;
+  font-size: 18px !important;
+}
+
+.reassure-desc {
+  color: var(--ink) !important;
+  font-size: 14px !important;
+}
+
+#page-chosei .steps {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+#page-chosei .steps::before {
+  background: var(--ink) !important;
+}
+
+.step-badge {
+  background: var(--momo) !important;
+  color: var(--ink) !important;
+  border: var(--line) !important;
+}
+
+.step-badge .sn {
+  opacity: 1 !important;
+  font-weight: 700;
+}
+
+.step-body {
+  background: #fff !important;
+  border: var(--line) !important;
+  border-radius: 14px !important;
+}
+
+.step-title {
+  font-size: 19px !important;
+}
+
+.step-desc {
+  font-size: 16px !important;
+  color: var(--ink) !important;
+}
+
+.step-tip {
+  background: var(--gray) !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--ink);
+  font-size: 14px !important;
+}
+
+.access-box {
+  background: #fff !important;
+  border: var(--line) !important;
+  border-radius: 14px !important;
+}
+
+.access-head {
+  background: var(--momo) !important;
+  color: var(--ink) !important;
+  border-bottom: var(--line);
+  font-size: 18px !important;
+}
+
+.access-label {
+  font-size: 13px !important;
+  color: #555 !important;
+}
+
+.access-value {
+  font-size: 16px !important;
+  color: var(--ink) !important;
+}
+
+.map-btn {
+  background: #fff !important;
+  color: var(--ink) !important;
+  border: var(--line) !important;
+  border-radius: 99px !important;
+  padding: 10px 22px !important;
+  font-size: 15px !important;
+  font-weight: 700;
+}
+
+.map-btn:hover {
+  background: var(--ink) !important;
+  color: #fff !important;
+}
+
+.faq-item {
+  background: #fff !important;
+  border: var(--line) !important;
+  border-radius: 14px !important;
+}
+
+.faq-q {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  text-align: left;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+}
+
+.faq-q-mark {
+  color: var(--ink) !important;
+  background: var(--momo);
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  width: 28px;
+  height: 28px;
+  display: inline-grid;
+  place-items: center;
+  font-size: 15px !important;
+}
+
+.faq-a {
+  font-size: 16px !important;
+  color: var(--ink) !important;
+}
+
+/* ===== 公式サイトの読み方（#page-guide） ===== */
+.goal-grid,
+.supp-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 14px !important;
+}
+
+.goal-card,
+.sitemap-box,
+.supp-card {
+  background: #fff !important;
+  border: var(--line) !important;
+  border-radius: 14px !important;
+}
+
+.goal-card:hover {
+  border-color: var(--ink) !important;
+}
+
+.goal-title {
+  font-size: 18px !important;
+}
+
+.goal-step {
+  font-size: 15px !important;
+  color: var(--ink) !important;
+}
+
+.step-num {
+  background: var(--gray) !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--ink);
+  width: 22px !important;
+  height: 22px !important;
+  font-size: 12px !important;
+}
+
+.goal-link,
+.supp-link {
+  color: var(--ink) !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  border-bottom: 2px solid var(--ink) !important;
+  text-decoration: none;
+}
+
+.sitemap-header {
+  background: var(--gray) !important;
+  border-bottom: var(--line) !important;
+}
+
+.sitemap-url {
+  background: #fff !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--ink);
+  font-size: 13px !important;
+}
+
+.cat-title {
+  background: var(--gray) !important;
+  border-left: 5px solid var(--ink) !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+}
+
+.cat-badge,
+.badge-hard {
+  background: #fff !important;
+  color: var(--ink) !important;
+  border: 1.5px solid var(--ink);
+  font-size: 12px !important;
+}
+
+.link-item {
+  font-size: 15px !important;
+  flex-wrap: wrap;
+}
+
+.link-original {
+  color: var(--ink) !important;
+  font-weight: 700;
+}
+
+.link-plain {
+  color: var(--ink) !important;
+}
+
+.link-note {
+  background: var(--gray) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--ink);
+  font-size: 12px !important;
+}
+
+/* 直書きの青グラデーション等も含めてすべてフラット化 */
+.supp-head,
+.supp-head.orange,
+.supp-head.green,
+.supp-head.red,
+.supp-head.blue {
+  background: var(--gray) !important;
+  background-image: none !important;
+  border-bottom: 2px solid var(--ink) !important;
+  color: var(--ink) !important;
+}
+
+.supp-head .supp-title {
+  color: var(--ink) !important;
+  font-size: 17px !important;
+}
+
+.supp-body p {
+  font-size: 15px !important;
+  color: var(--ink) !important;
+}
+
+.tips-box {
+  background: #fff !important;
+  background-image: none !important;
+  border: var(--line) !important;
+  border-radius: 14px !important;
+  padding: 22px 24px !important;
+  color: var(--ink) !important;
+}
+
+.tips-box h3 {
+  color: var(--ink) !important;
+  font-size: 19px !important;
+}
+
+.tip-item {
+  color: var(--ink) !important;
+  font-size: 16px !important;
+}
+
+.tip-item strong {
+  color: var(--ink) !important;
+  background: linear-gradient(transparent 60%, var(--ki) 60%);
+}
+
+.tip-bullet {
+  background: var(--ink) !important;
+}
+
+#page-guide [style*="background:#fff8e8"] {
+  background: #fff !important;
+  border: var(--line) !important;
+  border-radius: 14px !important;
+  color: var(--ink) !important;
+  font-size: 15px !important;
+}
+
+/* ===== 選挙ページ（#page-election） ===== */
+.el-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.el-steps div {
+  background: #fff;
+  border: 2px solid #999;
+  border-radius: 12px;
+  padding: 10px;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink);
+}
+
+.el-steps b {
+  display: block;
+  font-size: 16px;
+}
+
+.el-steps .now {
+  background: var(--ki);
+  border: var(--line);
+}
+
+.poll-input {
+  width: 100%;
+  font: inherit;
+  padding: 12px 16px;
+  border: var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  margin-top: 8px;
+}
+
+.poll-res {
+  max-height: 290px;
+  overflow: auto;
+  margin-top: 10px;
+}
+
+.poll-res div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 4px;
+  border-bottom: 1.5px solid #ddd;
+  font-size: 16px;
+}
+
+.poll-res small {
+  display: block;
+  color: #555;
+  font-size: 13px;
+}
+
+.poll-res span:last-child {
+  white-space: nowrap;
+  font-weight: 700;
+}
+
+.move-list {
+  list-style: none;
+  padding: 0 !important;
+  margin: 10px 0 0 !important;
+}
+
+.move-list li {
+  border-bottom: 1.5px solid #e4e2da;
+  padding: 7px 0;
+  font-size: 15px;
+}
+
+.move-list li:last-child {
+  border-bottom: 0;
+}
+
+.move-area {
+  display: inline-block;
+  background: var(--gray);
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  padding: 0 7px;
+  font-size: 13px;
+  font-weight: 700;
+  margin-right: 6px;
+}
+
+/* 過去の選挙（折りたたみ＆内部の緑・赤グラデ・影を白黒線で統一） */
+details.past {
+  margin-top: 26px !important;
+}
+
+details.past > summary {
+  background: #fff !important;
+  border: var(--line) !important;
+  border-radius: 14px !important;
+  padding: 14px 18px !important;
+  font-size: 16px !important;
+  font-weight: 700 !important;
+  color: var(--ink) !important;
+}
+
+details.past[open] > summary {
+  margin-bottom: 20px;
+}
+
+.past .result-banner,
+.past .result-table-head,
+.past .result-table-head.mayor-head,
+.past .result-table-head.supp-head,
+.past .cp-card-header {
+  background: #fff !important;
+  background-image: none !important;
+  color: var(--ink) !important;
+  border-bottom: 2px solid var(--ink) !important;
+}
+
+.past .result-banner {
+  border: var(--line) !important;
+  border-radius: 14px !important;
+}
+
+.past .result-banner::after {
+  content: none !important;
+}
+
+.past .result-banner-label,
+.past .result-winner-label,
+.past .result-winner-votes,
+.past .result-turnout,
+.past .result-turnout strong,
+.past .cp-kana,
+.past .cp-name,
+.past .cp-meta,
+.past .cp-catch {
+  color: var(--ink) !important;
+  opacity: 1 !important;
+}
+
+.past .result-winner-item {
+  background: var(--paper) !important;
+  border: 1.5px solid var(--ink);
+}
+
+.past .result-tou-badge,
+.past .result-tou,
+.past .cp-elected-badge {
+  background: var(--ink) !important;
+  color: #fff !important;
+}
+
+.past button[style*="background:#2d7a4f"] {
+  background: #fff !important;
+  color: var(--ink) !important;
+  border: var(--line) !important;
+  border-radius: 99px !important;
+}
+
+.past .result-table-wrap,
+.past .el-card,
+.past .cp-card,
+.past .bg-box,
+.past .whatis-card,
+.past .vote-step,
+.past .ol-item {
+  background: #fff !important;
+  border: 2px solid var(--ink) !important;
+  border-radius: 12px !important;
+}
+
+.past .el-card.mayor,
+.past .el-card.byosoku {
+  border-top: 4px solid var(--ink) !important;
+}
+
+.past .el-card .el-type,
+.past .whatis-title,
+.past .ol-arrow {
+  color: var(--ink) !important;
+}
+
+.past .date-tag,
+.past .tag-kokuji,
+.past .tag-tohyo {
+  background: var(--gray) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--ink);
+}
+
+.past .candidate-note,
+.past .cp-disclaimer,
+.past .highlight,
+.past .vstep-tip {
+  background: var(--gray) !important;
+  border: 1.5px solid var(--ink) !important;
+  color: var(--ink) !important;
+}
+
+.past .cp-slogan {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+  border-bottom: 1.5px solid var(--ink) !important;
+}
+
+.past .cp-policy-num,
+.past .vstep-num {
+  background: var(--ink) !important;
+  color: #fff !important;
+}
+
+.past .cp-source-badge {
+  background: var(--gray) !important;
+  color: var(--ink) !important;
+  border: 1px solid var(--ink) !important;
+}
+
+.past [style*="background:#fdecea"],
+.past [style*="background:#f0faf4"],
+.past [style*="background:#f5f9f5"],
+.past [style*="background:#fff8e8"],
+.past [style*="background:#fff8f0"],
+.past [style*="background:#f4faf7"],
+.past [style*="background:#f4f8f4"],
+.past [style*="background:#f8f6f2"],
+.past [style*="background:#f4f5f8"],
+.past [style*="background:#f8f8f4"] {
+  background: var(--paper) !important;
+  color: var(--ink) !important;
+}
+
+.past .bg-box h3[style*="color:var(--accent)"] {
+  color: var(--ink) !important;
+}
+
+.past .election-cards,
+.past .cp-grid-2 {
+  grid-template-columns: 1fr !important;
+}
+
+.past .whatis-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+/* ===== フッター（全ページ共通：白黒線・濃い緑廃止） ===== */
+footer {
+  background: transparent !important;
+  color: var(--ink) !important;
+  border-top: var(--line) !important;
+  padding: 18px 0 0 !important;
+  margin-top: 40px !important;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.footer-logo {
+  font-size: 16px !important;
+  color: var(--ink) !important;
+  margin-bottom: 4px !important;
+}
+
+.footer-desc {
+  font-size: 14px !important;
+  color: #444 !important;
+  max-width: none !important;
+  line-height: 1.7 !important;
+}
+
+footer a,
+.footer-links a {
+  color: var(--ink) !important;
+  font-size: 14px !important;
+  font-weight: 700;
+  text-decoration: underline !important;
+  text-underline-offset: 3px;
+}
+
+/* ===== 動き（作業9：見本 index_動き.html 準拠） ===== */
+:root {
+  --boyo: linear(0, .009 1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.077 20.5%, 1.149 24.3%, 1.163 27.1%, 1.129 32.8%, 1.017 43.1%, .977 51%, .975 57%, .997 70%, 1);
+}
+
+@keyframes deru {
+  from { opacity: 0; transform: scale(.7); }
+}
+
+@keyframes suberu {
+  from { opacity: 0; transform: translateX(120px) skewX(-20deg); }
+}
+
+@keyframes pop1 {
+  from { opacity: 0; transform: translateY(50%) scale(.5); }
+}
+
+@keyframes mieru {
+  from { opacity: 0; }
+}
+
+@keyframes kesu {
+  to { opacity: 0; }
+}
+
+@keyframes fA2 {
+  0%, 69% { opacity: 1; }
+  70%, 100% { opacity: 0; }
+}
+
+@keyframes koto {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+@keyframes pyon {
+  0% { transform: translateY(0); }
+  1% { transform: translateY(-22px); }
+  100% { transform: none; }
+}
+
+/* ボタンの字が1字ずつ波のように揺れる（トップのパネルのみ） */
+.vh {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.ji {
+  white-space: nowrap;
+}
+
+.ji i {
+  font-style: normal;
+}
+
+.go .c {
+  display: inline-block;
+  transform-origin: 50% 100%;
+}
+
+.yure .c {
+  animation: yure .6s ease-out both;
+  animation-delay: calc(var(--i) * .06s);
+}
+
+@keyframes yure {
+  50% { transform: translateY(-22%); }
+  90% { transform: translateY(5%); }
+}
+
+.side {
+  overflow-x: clip;
+}
+
+.duo {
+  align-items: flex-end;
+  gap: 0;
+}
+
+.dots {
+  display: flex;
+  gap: 7px;
+  align-self: center;
+  margin: 0 2px 34px;
+}
+
+.dots i {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.bikkuri {
+  position: absolute;
+  right: -4px;
+  top: -14px;
+  width: 36px;
+  height: 36px;
+  border: var(--line);
+  border-radius: 50%;
+  background: var(--ki);
+  display: grid;
+  place-items: center;
+  font: 900 22px/1 "Zen Maru Gothic", sans-serif;
+  color: var(--ink);
+}
+
+/* トップの初回演出（選挙ページ・議員紹介・結果・訂正履歴には付けない） */
+body.top-anim .side .logo i {
+  display: inline-block;
+  animation: suberu 1.4s var(--boyo) .2s both;
+}
+
+body.top-anim .side .logo i:nth-of-type(2) {
+  animation-delay: .36s;
+}
+
+body.top-anim .side .logo i:nth-of-type(3) {
+  animation-delay: .52s;
+}
+
+body.top-anim .side .logo i:nth-of-type(4) {
+  animation-delay: .68s;
+}
+
+body.top-anim .duo .ch {
+  animation: deru .9s var(--boyo) 1.1s both;
+}
+
+body.top-anim .duo .ch.late {
+  animation: deru .9s var(--boyo) 1.25s both, pyon .6s var(--boyo) 2.85s;
+}
+
+body.top-anim .duo .ch .think {
+  animation: kesu .01s 2.85s forwards !important;
+  opacity: 1;
+}
+
+body.top-anim .duo .ch .af {
+  opacity: 0;
+  animation: fA2 2.4s steps(1) 2.85s infinite !important;
+}
+
+body.top-anim .duo .ch .af + img {
+  opacity: 0;
+  animation: fB 2.4s steps(1) 2.85s infinite !important;
+}
+
+body.top-anim .dots i {
+  animation: mieru .2s both;
+}
+
+body.top-anim .dots i:nth-child(1) { animation-delay: 2.1s; }
+body.top-anim .dots i:nth-child(2) { animation-delay: 2.26s; }
+body.top-anim .dots i:nth-child(3) { animation-delay: 2.42s; }
+body.top-anim .dots i:nth-child(4) { animation-delay: 2.58s; }
+
+body.top-anim .bikkuri {
+  animation: pop1 .7s var(--boyo) 2.85s both;
+}
+
+/* トップ以外から直接開いたときは、thinkを隠して通常2コマ静止/待機状態に */
+body:not(.top-anim) .duo .think {
+  opacity: 0 !important;
+  animation: none !important;
+}
+
+body:not(.top-anim) .duo .af {
+  opacity: 1;
+  animation: fA 2.4s steps(1) infinite !important;
+}
+
+body:not(.top-anim) .duo .af + img {
+  animation: fB 2.4s steps(1) infinite !important;
+}
+
+body:not(.top-anim) .dots,
+body:not(.top-anim) .bikkuri {
+  display: none;
+}
+
+body.top-anim .panel.lead {
+  animation: deru .9s var(--boyo) .5s both;
+}
+
+body.top-anim .panel.lead .fuki {
+  animation: pop1 .7s var(--boyo) 1.2s both;
+}
+
+/* ボタンの弾みと絵のコトコト */
+.go,
+.back,
+.motion-toggle,
+.filter-btn,
+.map-btn {
+  transition: transform .5s var(--boyo);
+}
+
+@media (hover: hover) {
+  .panel:hover .go {
+    transform: scale(1.04);
+  }
+  .panel:hover .row svg {
+    animation: koto .5s steps(2) infinite;
+  }
+  .back:hover,
+  .motion-toggle:hover,
+  .filter-btn:hover,
+  .map-btn:hover {
+    transform: scale(1.04);
+  }
+}
+
+.panel:active .go,
+.back:active,
+.motion-toggle:active,
+.filter-btn:active,
+.map-btn:active {
+  transform: scale(.96);
+}
+
+/* 画面に入ると少しふくらむ（JSなしでも文字はそのまま読める） */
+.pre {
+  transform: scale(.94);
+}
+
+.in {
+  transform: none;
+  transition: transform .6s var(--boyo);
+}
+
+/* ===== レスポンシブ（〜860px） ===== */
+@media (max-width: 860px) {
+  body {
+    background-size: 52px 52px !important;
+  }
+
+  .wrap {
+    display: block;
+    padding: 0 16px;
+  }
+
+  .side {
+    position: static;
+    min-height: 0;
+    max-height: none;
+    overflow: visible;
+    overflow-x: clip;
+    padding: 20px 0 10px;
+    gap: 8px;
+  }
+
+  .side .duo {
+    display: flex;
+  }
+
+  .duo .ch {
+    width: 84px;
+  }
+
+  .dots {
+    margin-bottom: 22px;
+  }
+
+  .bikkuri {
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+  }
+
+  .side .logo {
+    font-size: 34px;
+  }
+
+  .main-col {
+    padding: 16px 0 48px;
+  }
+
+  .panel.lead {
+    padding: 28px 18px 170px;
+  }
+
+  .panel.lead h2 {
+    font-size: 26px;
+  }
+
+  .panel.lead .ch {
+    left: auto;
+    right: 16px;
+    width: 118px;
+  }
+
+  .fuki {
+    left: 16px;
+    top: -22px;
+  }
+
+  .panel h2 {
+    font-size: 21px;
+  }
+
+  .row {
+    grid-template-columns: 54px 1fr;
+    gap: 12px;
+  }
+
+  .row svg {
+    width: 54px;
+    height: 54px;
+  }
+
+  .row .go {
+    padding-left: 16px;
+    font-size: 15px;
+  }
+
+  .row .go b {
+    width: 48px;
+  }
+
+  .hd {
+    padding: 20px 18px;
+  }
+
+  .hd h1,
+  .page-hero h1 {
+    font-size: 25px !important;
+  }
+
+  .hd .ch {
+    width: 82px;
+    margin-bottom: -20px;
+  }
+
+  .el-steps {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .members-grid,
+  .goal-grid,
+  .supp-grid,
+  .reassure,
+  .past .whatis-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .poll-res div {
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .link-item {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .link-arrow {
+    display: none;
+  }
+}
+
+/* ===== モーション停止・非表示保証（末尾で必ず優先） ===== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after,
+  body.top-anim .side .logo i,
+  body.top-anim .duo .ch,
+  body.top-anim .duo .ch.late,
+  body.top-anim .duo .ch .think,
+  body.top-anim .duo .ch .af,
+  body.top-anim .duo .ch .af + img,
+  body.top-anim .dots i,
+  body.top-anim .bikkuri,
+  body.top-anim .panel.lead,
+  body.top-anim .panel.lead .fuki {
+    animation: none !important;
+    transition: none !important;
+  }
+  .ch img + img {
+    opacity: 0 !important;
+  }
+  body .duo .think {
+    opacity: 0 !important;
+  }
+  body .duo .af {
+    opacity: 1 !important;
+  }
+  body .duo .af + img {
+    opacity: 0 !important;
+  }
+  .pre {
+    transform: none !important;
+  }
+}
+
+body.stop *,
+body.stop *::before,
+body.stop *::after,
+body.stop.top-anim .side .logo i,
+body.stop.top-anim .duo .ch,
+body.stop.top-anim .duo .ch.late,
+body.stop.top-anim .duo .ch .think,
+body.stop.top-anim .duo .ch .af,
+body.stop.top-anim .duo .ch .af + img,
+body.stop.top-anim .dots i,
+body.stop.top-anim .bikkuri,
+body.stop.top-anim .panel.lead,
+body.stop.top-anim .panel.lead .fuki {
+  animation: none !important;
+  transition: none !important;
+}
+
+body.stop .ch img + img {
+  opacity: 0 !important;
+}
+
+body.stop .duo .think {
+  opacity: 0 !important;
+}
+
+body.stop .duo .af {
+  opacity: 1 !important;
+}
+
+body.stop .duo .af + img {
+  opacity: 0 !important;
+}
+
+body.stop .pre {
+  transform: none !important;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+/* キャラは横幅ではなく高さでそろえる（ポーズで幅が違っても同じ大きさに見える） */
+.duo .ch { flex: none; }
+.duo .ch img { width: auto; max-width: none; left: 50%; right: auto; translate: -50% 0; }
+
+/* 候補者一覧の見本（白黒だけ・全員同じ枠） */
+#kouho { scroll-margin-top: 20px; }
+.mh { border: 3px dashed var(--ink); border-radius: 16px; padding: 18px 16px 4px; margin: 20px 0; background: #fff; }
+.mh-tag { display: inline-block; background: var(--ink); color: #fff; font-weight: 700; font-size: 14px; padding: 3px 12px; border-radius: 6px; margin: 0; }
+.mh-h { font-size: 21px; margin: 12px 0 0; }
+.mh-note { font-size: 15px; line-height: 1.8; margin: 6px 0 12px; }
+.mh-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+.mh-card { margin: 0; }
+.mh-card h3 small { font-size: 13px; font-weight: 400; margin-left: 4px; }
+.mh-card dl { margin: 8px 0 0; font-size: 15px; line-height: 1.6; }
+.mh-card dt { font-weight: 700; font-size: 13px; margin-top: 8px; }
+.mh-card dd { margin: 0; }
+.mh-poster { display: flex; align-items: center; justify-content: center; text-align: center; border: 1px solid var(--ink); aspect-ratio: 1; max-width: 190px; padding: 12px; margin-top: 4px; font-size: 14px; }
+@media (max-width: 600px) { .mh-grid { grid-template-columns: 1fr; } }

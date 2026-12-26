@@ -43,7 +43,11 @@ def scrape_gikai_news():
             })
             
     print(f"Found {len(news_list)} news items.")
-    
+
+    if len(news_list) == 0:
+        print("No news items found. Skipping overwrite of newsData.js.")
+        return
+
     # Write to newsData.js
     script_dir = os.path.dirname(os.path.abspath(__file__))
     out_path = os.path.join(script_dir, "newsData.js")
