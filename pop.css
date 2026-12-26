@@ -578,7 +578,7 @@ h2.sec,
 #page-chosei .page-hero  { background: var(--momo) !important; }
 #page-guide .page-hero   { background: var(--gray) !important; }
 #page-election .hero-red-wrap,
-#page-election .hd       { background: var(--ki) !important; }
+#page-polls .hd, #page-election .hd       { background: var(--ki) !important; }
 
 .page-hero .breadcrumb,
 .hd .breadcrumb {
@@ -2077,3 +2077,7 @@ body.stop .pre {
 .mh-card dd { margin: 0; }
 .mh-poster { display: flex; align-items: center; justify-content: center; text-align: center; border: 1px solid var(--ink); aspect-ratio: 1; max-width: 190px; padding: 12px; margin-top: 4px; font-size: 14px; }
 @media (max-width: 600px) { .mh-grid { grid-template-columns: 1fr; } }
+
+/* ページどうしをつなぐパネル */
+.pg-link { display: block; margin: 26px 0; }
+.pg-link h2 { font-size: 22px; }

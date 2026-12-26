@@ -3298,7 +3298,7 @@
       }
     }
   </style>
-  <link rel="stylesheet" href="pop.css?v=3">
+  <link rel="stylesheet" href="pop.css?v=4">
 </head>
 
 <body>
@@ -3315,6 +3315,7 @@
     <nav class="side-nav" aria-label="ページ切り替え">
       <a href="#top" id="nav-top">トップ</a>
       <a href="#election" id="nav-election">選挙情報</a>
+      <a href="#polls" id="nav-polls">投票所をさがす</a>
       <a href="#members" id="nav-members">議員紹介</a>
       <a href="#report" id="nav-report">議会レポート</a>
       <a href="#chosei" id="nav-chosei">傍聴ガイド</a>
@@ -4150,20 +4151,18 @@
     </footer>
   </div>
 
-  <!-- ========== ELECTION ========== -->
-  <div id="page-election" class="page">
+  <!-- ========== POLLS ========== -->
+  <div id="page-polls" class="page">
     <a href="#top" class="back">← トップへもどる</a>
     <div class="hd" style="--c:var(--ki)">
       <div>
-        <div class="breadcrumb"><a href="#top">HOME</a> › 選挙情報</div>
-        <h1>四万十町<br>議会議員選挙</h1>
-        <p>告示 2027年1月19日（火）／投票 1月24日（日）</p>
+        <div class="breadcrumb"><a href="#top">HOME</a> › 投票所をさがす</div>
+        <h1>投票所を<br>さがす</h1>
+        <p>町議会議員選挙　投票日 2027年1月24日（日）</p>
       </div>
-      <span class="ch" aria-hidden="true"><img src="images/chara/kurukuru_aisatsu.png?v=2" alt=""><img src="images/chara/kurukuru_nikkori.png?v=2" alt=""></span>
+      <span class="ch" aria-hidden="true"><img src="images/chara/haneke_aisatsu.png?v=2" alt=""><img src="images/chara/haneke_nikkori.png?v=2" alt=""></span>
     </div>
     <main>
-      <div class="el-steps" id="elSteps"></div>
-
       <h2 class="sec">わたしの投票所は？</h2>
       <div class="fact">
         <label for="pollQuery">地区や施設の名前・投票区番号を入れてください（全52か所）</label>
@@ -4193,19 +4192,30 @@
         <div class="src"><b>出典</b><a href="https://www.town.shimanto.lg.jp/life/detail.php?hdnKey=12631" target="_blank" rel="noopener">四万十町選挙管理委員会「令和9年1月24日執行四万十町議会議員選挙のお知らせ」</a>（2026/12/08掲載）<br><b>確認日</b>2026年12月26日</div>
       </div>
 
-      <h2 class="sec">投票できる方・開票の日程</h2>
-      <div class="fact">
-        <h3>今回の選挙で投票できる方</h3>
-        <p>四万十町の選挙人名簿に登録されている方が投票できます（次の2つの要件を満たす方）。</p>
-        <ul>
-          <li><strong>年齢要件：</strong>平成21年（2009年）1月25日以前に生まれた方（投票日現在で満18歳以上の方）</li>
-          <li><strong>住所要件：</strong>令和8年（2026年）10月18日以前から四万十町に住民票のある方で、引き続き四万十町にお住まいの方（※投票日までに町外へ転出された方は投票できません）</li>
-        </ul>
-        <h3 style="margin-top:16px;">開票の日程</h3>
-        <p><strong>日時：</strong>2027年1月24日（日）午後8時15分〜<br>
-        <strong>場所：</strong>農村環境改善センター（※四万十ケーブルテレビによる生中継あり）</p>
-        <div class="src"><b>出典</b><a href="https://www.town.shimanto.lg.jp/life/detail.php?hdnKey=12631" target="_blank" rel="noopener">四万十町選挙管理委員会「令和9年1月24日執行四万十町議会議員選挙のお知らせ」</a>（2026/12/08掲載）<br><b>確認日</b>2026年12月26日</div>
+      <a class="panel pg-link" style="--c:var(--ki)" href="#election"><h2>選挙情報を見る</h2><p>候補者一覧、投票できる方、開票の日程</p><span class="go">選挙情報へ<b>›</b></span></a>
+
+    </main>
+    <footer>
+      <div>
+        <div class="footer-logo">四万十町議会ナビ</div>
+        <p class="footer-desc">このサイトは有志が運営する非公式サイトです。四万十町議会・選挙管理委員会の公式ページではありません。</p>
       </div>
+    </footer>
+  </div>
+
+  <!-- ========== ELECTION ========== -->
+  <div id="page-election" class="page">
+    <a href="#top" class="back">← トップへもどる</a>
+    <div class="hd" style="--c:var(--ki)">
+      <div>
+        <div class="breadcrumb"><a href="#top">HOME</a> › 選挙情報</div>
+        <h1>四万十町<br>議会議員選挙</h1>
+        <p>告示 2027年1月19日（火）／投票 1月24日（日）</p>
+      </div>
+      <span class="ch" aria-hidden="true"><img src="images/chara/kurukuru_aisatsu.png?v=2" alt=""><img src="images/chara/kurukuru_nikkori.png?v=2" alt=""></span>
+    </div>
+    <main>
+      <div class="el-steps" id="elSteps"></div>
 
       <!-- 候補者一覧の「載せ方の見本」。1/19（告示）からは自動で消える。実際の一覧は人が確かめてから入れる -->
       <div id="kouho">
@@ -4229,6 +4239,28 @@
           <div class="fact mh-card"><h3>（氏名）<small>（ふりがな）</small></h3><dl><dt>年齢</dt><dd>（町の公表どおり）</dd><dt>党派</dt><dd>（町の公表どおり）</dd><dt>区分</dt><dd>（現職・元職・新人）</dd><dt>本人のサイト</dt><dd>（町が公表するもの）</dd><dt>選挙ポスター</dt><dd><span class="mh-poster">ご本人の了承が得られた画像</span></dd></dl></div>
           </div>
         </section>
+      </div>
+
+      <!-- 1/19〜24に見本のかわりに出る。本物の候補者一覧を入れたら、この箱は消す -->
+      <div id="kouhoWait" hidden>
+        <h2 class="sec">候補者一覧</h2>
+        <div class="fact"><p>町の選挙管理委員会の発表を確かめてから、ここに載せます。</p></div>
+      </div>
+
+      <a class="panel pg-link" style="--c:var(--ki)" href="#polls"><h2>投票所はどこ？</h2><p>投票所52か所と、期日前投票の場所・時間</p><span class="go">投票所をさがす<b>›</b></span></a>
+
+      <h2 class="sec">投票できる方・開票の日程</h2>
+      <div class="fact">
+        <h3>今回の選挙で投票できる方</h3>
+        <p>四万十町の選挙人名簿に登録されている方が投票できます（次の2つの要件を満たす方）。</p>
+        <ul>
+          <li><strong>年齢要件：</strong>平成21年（2009年）1月25日以前に生まれた方（投票日現在で満18歳以上の方）</li>
+          <li><strong>住所要件：</strong>令和8年（2026年）10月18日以前から四万十町に住民票のある方で、引き続き四万十町にお住まいの方（※投票日までに町外へ転出された方は投票できません）</li>
+        </ul>
+        <h3 style="margin-top:16px;">開票の日程</h3>
+        <p><strong>日時：</strong>2027年1月24日（日）午後8時15分〜<br>
+        <strong>場所：</strong>農村環境改善センター（※四万十ケーブルテレビによる生中継あり）</p>
+        <div class="src"><b>出典</b><a href="https://www.town.shimanto.lg.jp/life/detail.php?hdnKey=12631" target="_blank" rel="noopener">四万十町選挙管理委員会「令和9年1月24日執行四万十町議会議員選挙のお知らせ」</a>（2026/12/08掲載）<br><b>確認日</b>2026年12月26日</div>
       </div>
 
       <h2 class="sec">選挙公報</h2>
@@ -5112,6 +5144,8 @@
       net: ['dai', 'tel', '議会って、スマホで見られるの？', '町が広くて、傍聴に行くのが遠い人も。配信の話をのせているわけと、これまでの話し合い', 'わけと経緯を読む', '#report-why'],
       bou: ['momo', 'ear', '議会を見に行くには？', '予約なし・無料。当日の流れ', '傍聴ガイドを見る', '#chosei'],
       kou: ['gray', 'map', '町の公式サイト、どこを見ればいい？', '知りたいことから探す', '読み方ガイドを見る', '#guide'],
+      pol: ['ki', 'box', '投票所はどこ？', '投票所52か所と、期日前投票の場所・時間', '投票所をさがす', '#polls'],
+      ele: ['ki', 'box', 'だれが立候補しているの？', '候補者一覧は、町の発表を確かめてから載せます', '選挙情報を見る', '#election'],
       elecPast: ['gray', 'box', 'これまでの選挙の結果', '2027年1月・2026年4月', '選挙情報を見る', '#election']
     };
 
@@ -5353,36 +5387,36 @@
             href: '#election',
             fuki: 'もうすぐ！',
             title: '1月24日は、<br>町議会の選挙。',
-            desc: '告示は1月19日（火）。投票所と期日前投票を、いまのうちに。',
+            desc: '告示は1月19日（火）。選挙の日程と、候補者一覧の載せ方の見本を見られます。',
             btn: '選挙情報を見る'
           },
-          panels: ['mem', 'rep', 'net', 'bou', 'kou']
+          panels: ['pol', 'mem', 'rep', 'net', 'bou', 'kou']
         };
       }
       if (phase === 'during') {
         return {
           lead: {
             color: 'ki',
-            href: '#election',
+            href: '#polls',
             fuki: isKokujiDay ? 'きょうは告示日' : '行けるときに！',
             title: isKokujiDay ? 'きょうは告示日。<br>期日前投票は、あすから。' : '期日前投票、<br>1月23日まで。',
             desc: '期日前投票の場所と時間を確かめられます。',
             btn: '投票所と時間を見る'
           },
-          panels: ['mem', 'rep', 'net', 'bou', 'kou']
+          panels: ['ele', 'mem', 'rep', 'net', 'bou', 'kou']
         };
       }
       if (phase === 'day') {
         return {
           lead: {
             color: 'ki',
-            href: '#election',
+            href: '#polls',
             fuki: 'きょうです',
             title: 'きょうは、<br>投票日。',
             desc: '投票所は朝7時から。閉まる時刻は場所でちがいます。',
             btn: '投票所と時間を見る'
           },
-          panels: ['mem', 'rep', 'net', 'bou', 'kou']
+          panels: ['ele', 'mem', 'rep', 'net', 'bou', 'kou']
         };
       }
       return {
@@ -5557,6 +5591,8 @@
     if (!['usual', 'before'].includes(CURRENT_PHASE_STATE.phase)) {
       const k = document.getElementById('kouho');
       if (k) k.hidden = true;
+      const w = document.getElementById('kouhoWait');
+      if (w && CURRENT_PHASE_STATE.phase !== 'after') w.hidden = false;
     }
 
     // ===== 過去の選挙グラフ（折りたたみを開いたときだけ chart.js を読み込む） =====
