@@ -11,7 +11,8 @@
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-6E9EKBPG3M');
+    // ページ表示は showPage() から1回ずつ送る（#で切り替わる各ページを分けて数えるため）
+    gtag('config', 'G-6E9EKBPG3M', { send_page_view: false });
   </script>
   <!-- OGP -->
   <meta property="og:title" content="四万十町議会ナビ｜四万十町の議会をもっと身近に">
@@ -5269,6 +5270,22 @@
       }
     });
 
+    // アクセス計測：#で切り替わるページを、ページ名つきで1回ずつ数える
+    const PAGE_TITLES = {
+      top: 'トップ', election: '選挙情報', polls: '投票所をさがす', members: '議員紹介',
+      report: '議会レポート', chosei: '傍聴ガイド', guide: '公式サイトの読み方'
+    };
+    function trackPageView(id, anchorId) {
+      if (typeof gtag !== 'function') return;
+      const name = PAGE_TITLES[id] || id;
+      const hash = anchorId || id;
+      gtag('event', 'page_view', {
+        page_title: name + '｜四万十町議会ナビ',
+        page_location: location.origin + location.pathname + location.search + '#' + hash,
+        page_path: location.pathname + '#' + hash
+      });
+    }
+
     function showPage(id, pushHistory = true, anchorId = null) {
       document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
       const targetPage = document.getElementById('page-' + id);
@@ -5302,6 +5319,8 @@
         const nextHash = anchorId ? `#${anchorId}` : `#${id}`;
         history.pushState({ pageId: id, anchorId: anchorId }, '', nextHash);
       }
+
+      trackPageView(id, anchorId);
     }
 
     window.addEventListener('popstate', (e) => {
